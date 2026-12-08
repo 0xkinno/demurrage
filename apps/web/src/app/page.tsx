@@ -94,7 +94,7 @@ export default function Home() {
             <motion.div initial="hidden" animate="show" variants={fadeUp} transition={{ duration: 0.6 }} className="inline-flex h-8 items-center gap-2 rounded-full border border-paper/20 bg-paper/10 px-3.5 text-[12.5px] font-medium backdrop-blur"><span className="dot dot-ember" />Jupiter perps · PREDICT pm-AMM · Solana</motion.div>
             <div className="mt-5 grid items-end gap-6 lg:grid-cols-[1.35fr_1fr]">
               <motion.h1 initial="hidden" animate="show" variants={fadeUp} transition={{ duration: 0.8, delay: 0.08 }} className="display text-[clamp(44px,6.4vw,88px)] text-white">
-                Put a ceiling on your <span className="relative inline-block text-[#FFB27A]">borrow bill.<svg aria-hidden className="absolute -bottom-2 left-0 w-full" height="10" viewBox="0 0 300 10" preserveAspectRatio="none"><motion.path d="M2 6 Q40 1 80 6 T160 6 T240 6 T298 5" stroke="#FF6A1F" strokeWidth="3.5" fill="none" strokeLinecap="round" strokeDasharray="1 9" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.2, delay: 1.1 }} /></svg></span>
+                Put a ceiling on your <span className="relative inline-block text-[#FFB27A]">borrow bill.</span>
               </motion.h1>
               <motion.div initial="hidden" animate="show" variants={fadeUp} transition={{ duration: 0.8, delay: 0.18 }}>
                 <p className="max-w-[46ch] text-[16.5px] leading-relaxed text-paper/80">Every hour you hold a perp on Jupiter you pay a borrow fee nobody can predict, and it comes out of your collateral. Demurrage caps it. The market that pays you settles itself from the exact Jupiter number that charged you.</p>

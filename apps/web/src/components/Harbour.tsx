@@ -84,10 +84,9 @@ export function Harbour({ className = "" }: { className?: string }) {
 
       {/* the ceiling drops once */}
       <motion.g initial={{ y: reduce ? 0 : -150, opacity: reduce ? 1 : 0 }} animate={{ y: 0, opacity: 1 }} transition={reduce ? { duration: 0 } : { ...once, delay: 0.2 }}>
-        <rect x="0" y="194" width="1600" height="34" fill="url(#h-sun)" opacity=".7" />
-        <line x1="0" y1="210" x2="1600" y2="210" stroke="#FF6A1F" strokeWidth="3.5" strokeDasharray="1 11" strokeLinecap="round" />
-        <line x1="0" y1="210" x2="1600" y2="210" stroke="#FF6A1F" strokeOpacity=".75" strokeWidth="1.5" />
-        <g transform="translate(640 184)"><rect width="118" height="30" rx="15" fill={NIGHT} stroke="#FF6A1F" strokeOpacity=".6" /><text x="59" y="20" textAnchor="middle" fill="#FF6A1F" fontFamily="IBM Plex Mono" fontWeight="500" fontSize="12.5" letterSpacing="2">CEILING</text></g>
+        <rect x="0" y="199" width="1600" height="34" fill="url(#h-sun)" opacity=".35" />
+        <line x1="0" y1="215" x2="1600" y2="215" stroke="#FF6A1F" strokeOpacity=".5" strokeWidth="1.5" />
+        <g transform="translate(120 200)"><rect width="118" height="30" rx="15" fill={NIGHT} stroke="#FF6A1F" strokeOpacity=".6" /><text x="59" y="20" textAnchor="middle" fill="#FF6A1F" fontFamily="IBM Plex Mono" fontWeight="500" fontSize="12.5" letterSpacing="2">CEILING</text></g>
       </motion.g>
 
       {/* mid layer: quay, gantry crane, hourglass */}
