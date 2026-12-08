@@ -1,0 +1,14 @@
+reference/
+.env*
+!.env.example
+keys/
+*.json.key
+node_modules/
+.next/
+target/
+test-ledger/
+.anchor/
+playwright-report/
+test-results/
+.vercel/
+*.tsbuildinfo
