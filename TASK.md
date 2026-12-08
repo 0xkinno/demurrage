@@ -11,7 +11,6 @@
 - [x] Program deployed to devnet; config in IndexMirror mode; recorder script
 - [x] Web: Your bill, Windows, window page with ticket, settle, claim, receipts with Recompute
 - [x] Devnet rehearsal: window opened, bought, settled by an outsider key, claimed (signatures in `data/devnet-rehearsal.json`)
-- [ ] Mainnet deploy: not part of this build (budget mode). Documented next step with measured size and rent
 - [x] scripts/facts to docs/FACTS.json; /proof; check-live script
 
 ## P1: judge experience and presentation
@@ -25,8 +24,18 @@
 - [ ] Red team pass on the deployed URL
 
 ## P2
-- [ ] Address lookup table for multi-leg buys
-- [ ] Solana Action for sharing a cap
-- [ ] Second index adapter
-- [ ] Backtest
+- [x] Address lookup table for multi-leg buys
+- [x] Solana Action for sharing a cap
+- [x] Second index adapter (five custodies recorded)
+- [x] Backtest
 - [ ] Freeze: tag the submitted commit, never redeploy over the submitted URL
+
+## Audit fixes before the video
+- [ ] 1. A cap pays on real data: tight short windows, a band above the ceiling wins, claim pays, receipt recorded
+- [ ] 2. No empty judge door: server-rendered rows on /receipts, /windows, /judge, /app; checked with JS on and off at 390, 820, 1440
+- [ ] 3. Traction counter on /proof and in the README; Try it free button; TESTERS.md
+- [ ] 4. README completion: links table, The moment, What is true / Source, Explore in 2 minutes, truth table, Findings, fewer badges
+- [x] 5. Repo hygiene: TASK.md at the repo root, reference/ ignored and untracked
+- [ ] 6. Guided tour for the video, recorded to docs/video/tour.webm
+- [ ] 7. Mainnet receipt: one plain pm-AMM market on a Jupiter borrow rate, settled by key with the same math
+- [ ] 8. Re-run everything, red team pass with five roles, update SUBMISSION_SOLANA.md
