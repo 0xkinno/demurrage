@@ -1,0 +1,146 @@
+{
+  "cluster": "mainnet fork (LiteSVM)",
+  "programs": {
+    "pmAmm": "mainnet binary",
+    "metaplex": "mainnet binary",
+    "jupiter": "real SOL custody bytes"
+  },
+  "cu": {
+    "open_window": 46534,
+    "add_leg": [
+      175399,
+      172401,
+      181401,
+      176901
+    ],
+    "settle": 31251
+  },
+  "tx": {
+    "open_window": {
+      "bytes": 553
+    },
+    "add_leg": {
+      "bytes": 730
+    },
+    "settle": {
+      "bytes": 424
+    }
+  },
+  "sweep": [
+    {
+      "band": 0,
+      "targetBps": 600,
+      "realizedBps": 599,
+      "settleCu": 31221,
+      "settleTxBytes": 424,
+      "yesTokensBought": "49354331",
+      "claimedBaseUnits": "49354331",
+      "lagSeconds": 90
+    },
+    {
+      "band": 1,
+      "targetBps": 1800,
+      "realizedBps": 1799,
+      "settleCu": 31233,
+      "settleTxBytes": 424,
+      "yesTokensBought": "49354331",
+      "claimedBaseUnits": "49354331",
+      "lagSeconds": 90
+    },
+    {
+      "band": 2,
+      "targetBps": 3500,
+      "realizedBps": 3499,
+      "settleCu": 31244,
+      "settleTxBytes": 424,
+      "yesTokensBought": "49354331",
+      "claimedBaseUnits": "49354331",
+      "lagSeconds": 90
+    },
+    {
+      "band": 3,
+      "targetBps": 8000,
+      "realizedBps": 7999,
+      "settleCu": 31251,
+      "settleTxBytes": 424,
+      "yesTokensBought": "49354331",
+      "claimedBaseUnits": "49354331",
+      "lagSeconds": 90
+    }
+  ],
+  "refusals": [
+    {
+      "case": "second init_config",
+      "err": "account already in use"
+    },
+    {
+      "case": "settle before expiry",
+      "err": "NotExpired"
+    },
+    {
+      "case": "wrong custody (USDC custody for a SOL window)",
+      "err": "IndexMismatch"
+    },
+    {
+      "case": "lookalike custody under another owner",
+      "err": "IndexMismatch"
+    },
+    {
+      "case": "index went backwards",
+      "err": "IndexWentBackwards"
+    },
+    {
+      "case": "custody account not owned by Jupiter (DEM_SABOTAGE=index)",
+      "err": "WrongOwner"
+    },
+    {
+      "case": "settle twice",
+      "err": "AlreadySettled"
+    },
+    {
+      "case": "duration under 330 s",
+      "err": "BadDuration"
+    },
+    {
+      "case": "edges not ascending",
+      "err": "BadEdges"
+    },
+    {
+      "case": "edges start at zero",
+      "err": "BadEdges"
+    },
+    {
+      "case": "custody not on allowlist",
+      "err": "CustodyNotAllowed"
+    },
+    {
+      "case": "allowlisted address, wrong owner",
+      "err": "WrongOwner"
+    },
+    {
+      "case": "mirror_update on a Jupiter-mode deployment",
+      "err": "MirrorDisabled"
+    },
+    {
+      "case": "open_window while paused",
+      "err": "Paused"
+    },
+    {
+      "case": "set_paused by non-admin",
+      "err": "ConstraintHasOne"
+    },
+    {
+      "case": "settle while paused",
+      "err": null,
+      "note": "allowed by design"
+    }
+  ],
+  "rentPerWindowLamports": "165830720",
+  "liveBytesSettle": {
+    "iStart": "1096764738",
+    "iEnd": "1096778892",
+    "realizedBps": 1234,
+    "band": 0
+  },
+  "programBytes": 275184
+}

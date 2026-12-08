@@ -1,0 +1,10 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+  - "scripts"
+onlyBuiltDependencies:
+  - litesvm
+  - esbuild
+  - sharp
+  - bufferutil
+  - utf-8-validate

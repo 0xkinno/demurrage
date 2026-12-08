@@ -1,0 +1,3 @@
+{ "name": "@demurrage/jupiter", "version": "0.1.0", "private": true, "type": "module", "main": "src/index.ts", "types": "src/index.ts",
+  "scripts": { "test": "vitest run" }, "dependencies": { "@demurrage/core": "workspace:*", "@solana/web3.js": "^1.98.4" },
+  "devDependencies": { "vitest": "^3.2.4", "typescript": "^5.8.3" } }

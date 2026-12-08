@@ -1,0 +1,28 @@
+{
+  "name": "@demurrage/scripts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:fork": "vitest run --config vitest.config.ts",
+    "facts": "tsx facts.ts"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "^1.0.1",
+    "@demurrage/core": "workspace:*",
+    "@demurrage/jupiter": "workspace:*",
+    "@pm-amm/sdk": "0.2.0",
+    "@solana/spl-token": "^0.4.14",
+    "@solana/web3.js": "^1.98.4",
+    "bn.js": "^5.2.1",
+    "bs58": "^6.0.0",
+    "@demurrage/client": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "litesvm": "0.3.3",
+    "tsx": "^4.20.5",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

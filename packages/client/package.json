@@ -1,0 +1,2 @@
+{ "name": "@demurrage/client", "version": "0.1.0", "private": true, "type": "module", "main": "src/index.ts", "types": "src/index.ts",
+  "dependencies": { "@demurrage/core": "workspace:*", "@solana/web3.js": "^1.98.4" } }
