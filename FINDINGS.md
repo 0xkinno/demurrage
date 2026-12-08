@@ -16,3 +16,12 @@
 1. Does the program's rate equal Jupiter's bill? Yes, within rounding.
 2. Can a PDA authority resolve a pm-AMM group? Yes, on a mainnet fork with the real binary.
 3. Does the rate jump on SOL today? No. Utilization is far below the kink. Recorded, not hidden.
+
+## Devnet notes
+
+- pm-AMM `deposit_liquidity` needs about 1.4M compute units on devnet; `swap` also exceeded 570k. The scripts set 1.4M for both.
+- One 10 mUSDC buy on the top-priced leg returned `InsufficientVault`; 5 and 2 mUSDC buys succeeded. Thin seeds limit ticket size.
+- The PREDICT faucet gives 1,000 mUSDC per wallet and then caps for 12 hours.
+- Public devnet RPC stalled during the program upload; a dedicated RPC finished it.
+- Rehearsal windows 0 and 1 were opened while the scripts were still being tuned and were settled by the crank key afterwards.
+- Realized rates across the four windows: 12.33% to 12.43% a year, all in band 0. The SOL custody sits on the flat part of the curve.
