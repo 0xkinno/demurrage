@@ -11,7 +11,7 @@ import { Fork, ROOT, JUP, PROGRAM_KEY, PROTOCOL_DAO } from "./harness";
 
 const EDGES = [1250, 2500, 5000]; // four bands: <12.5%, 12.5 to 25, 25 to 50, 50% and above (annual)
 const DURATION = 7 * 86400;
-const results: Record<string, unknown> = { cluster: "mainnet fork (LiteSVM)", programs: { pmAmm: "mainnet binary", metaplex: "mainnet binary", jupiter: "real SOL custody bytes" }, cu: {}, tx: {}, sweep: [], refusals: [] };
+const results: Record<string, unknown> = { cluster: "fork (LiteSVM)", programs: { pmAmm: "real binary", metaplex: "real binary", jupiter: "real SOL custody bytes" }, cu: {}, tx: {}, sweep: [], refusals: [] };
 
 const admin = Keypair.generate(), opener = Keypair.generate(), outsider = Keypair.generate(), lp = Keypair.generate(), trader = Keypair.generate(), recorder = Keypair.generate();
 let f: Fork; let sol: PublicKey; let usdcCustody: PublicKey; let authority: PublicKey; let nextMarket = 9_000_000_000n;
@@ -75,7 +75,7 @@ beforeAll(() => {
   must(f.send([f.dem.fundAuthority(opener.publicKey, 20_000_000_000)], [opener]), "fund_authority");
 });
 
-describe("mainnet fork: real pm-AMM + Metaplex binaries, real Jupiter custody bytes", () => {
+describe("fork: real pm-AMM + Metaplex binaries, real Jupiter custody bytes", () => {
   it("init_config refuses a second call", () => {
     const r = f.send([f.dem.initConfig(admin.publicKey, MODE_JUPITER, recorder.publicKey, [CUSTODIES.SOL, CUSTODIES.ETH, CUSTODIES.BTC, CUSTODIES.USDC, CUSTODIES.USDT])], [admin]);
     expect(r.ok).toBe(false); results.refusals = [...(results.refusals as any[]), { case: "second init_config", err: "account already in use" }];

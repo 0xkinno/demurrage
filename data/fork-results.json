@@ -1,8 +1,8 @@
 {
-  "cluster": "mainnet fork (LiteSVM)",
+  "cluster": "fork (LiteSVM)",
   "programs": {
-    "pmAmm": "mainnet binary",
-    "metaplex": "mainnet binary",
+    "pmAmm": "real binary",
+    "metaplex": "real binary",
     "jupiter": "real SOL custody bytes"
   },
   "cu": {

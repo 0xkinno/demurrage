@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-08T07:06:48.715Z",
+  "generatedAt": "2026-12-08T08:11:46.604Z",
   "generator": "scripts/facts.ts",
   "build": {
     "firstCommit": "2026-12-08T05:35:29+00:00",
-    "commits": 12,
+    "commits": 16,
     "authors": [
       "0xkinno"
     ]
@@ -16,10 +16,10 @@
     "rentPerFourBandWindowLamports": 165830720
   },
   "fork": {
-    "cluster": "mainnet fork (LiteSVM)",
+    "cluster": "fork (LiteSVM)",
     "programs": {
-      "pmAmm": "mainnet binary",
-      "metaplex": "mainnet binary",
+      "pmAmm": "real binary",
+      "metaplex": "real binary",
       "jupiter": "real SOL custody bytes"
     },
     "computeUnits": {
@@ -293,7 +293,7 @@
   },
   "devnet": {
     "deployed": true,
-    "windows": 4,
+    "windows": 5,
     "settlements_total": 4,
     "settlements_recomputed_match": 4,
     "resolver_keys": 0,

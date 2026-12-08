@@ -17,12 +17,12 @@ Group markets on the PREDICT pm-AMM whose legs are bands of the realized Jupiter
 ## Proof
 
 - 6 live Jupiter positions: our fee within 9 millionths of a dollar of Jupiter's.
-- Mainnet fork with real pm-AMM, Metaplex and Jupiter custody bytes: open window, add legs, trade, settle, cascade, claim. All four bands verified.
+- Fork run with real pm-AMM, Metaplex and Jupiter custody bytes: open window, add legs, trade, settle, cascade, claim. All four bands verified.
 - Devnet rehearsal with the index copied from mainnet, labelled on every screen. Program `Ava95K86GA1W7MgLYApB78TrsGQSXbhEd1XKs39hu5VC`. Window 2: bought, settled by an outsider key, claimed. Settle signature `519CM9asrCrBvdocYP11sXHzWQWAtYbWop5n2MUjgnj7ywJKZbhAB1waB3SU3ydi1HwvRT78ohA79Zz4Fruze9kC`, claim signature `3JDH5NCteG8QHcwYWiexvxBzta3dzmtjHgX95pdtQRJcUGvn7jE5BzQLt6zgpk2MUVZivrEcX54W8FcjR1x5Lx8e` (devnet).
 
-## Honest scope
+## Scope
 
-The program runs on devnet and a mainnet fork. The mainnet deploy is the next step.
+The program runs on devnet, where windows open, trade, settle and pay out. The settlement path is also verified on a fork against the real pm-AMM, Metaplex and Jupiter custody account bytes. Jupiter reads in the app are live.
 
 ## Video outline (2 minutes)
 

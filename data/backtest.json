@@ -1,0 +1,19 @@
+{
+  "readings": 118,
+  "spanSeconds": 2382,
+  "windows": 5205,
+  "edges": [
+    1250,
+    2500,
+    5000
+  ],
+  "bandCounts": [
+    5205,
+    0,
+    0,
+    0
+  ],
+  "minBps": 1240,
+  "medianBps": 1243,
+  "maxBps": 1246
+}

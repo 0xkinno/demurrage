@@ -15,4 +15,4 @@
 - JLP holders earn the borrow fees on the SOL, ETH and BTC markets.
 
 ## Infrastructure
-- Helius RPC for mainnet reads.
+- Helius RPC for reads.

@@ -49,10 +49,10 @@ export async function mainnetSnapshot(custody: PublicKey): Promise<MirrorSnap> {
 }
 export const SOL_CUSTODY = CUSTODIES.SOL;
 
-export async function recordMirror(rec: Keypair) {
+export async function recordMirror(rec: Keypair, custody: PublicKey = SOL_CUSTODY) {
   const c = devnet();
-  const snap = await mainnetSnapshot(SOL_CUSTODY);
-  const sig = await send(c, [dem.mirrorUpdate(rec.publicKey, SOL_CUSTODY, snap)], [rec]);
+  const snap = await mainnetSnapshot(custody);
+  const sig = await send(c, [dem.mirrorUpdate(rec.publicKey, custody, snap)], [rec]);
   return { sig, snap };
 }
 export const ata = (mint: PublicKey, owner: PublicKey) => getAssociatedTokenAddressSync(mint, owner, true);

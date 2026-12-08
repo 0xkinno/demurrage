@@ -1,10 +1,37 @@
 # Human to-do
 
-Items only Kinnoski can do. Ordered by what blocks the most.
+Only the items that need you. Done items are listed at the bottom.
 
-1. (done) Devnet funded; program deployed. Deployer funding line kept for reference: fund the devnet deployer with about 4 devnet SOL: `7ygHAfKgejgGeDGkpRh8q5SHwTdyEq4BHprUMS74stzj` at faucet.solana.com. The RPC faucet is closed and the PREDICT faucet has no SOL in reserve. Program rent is about 1.77 SOL, each four-band window about 0.166 SOL.
-2. (done) Repository pushed. Still to do: add `no-claude-attribution` as a required check.
-3. (done) Vercel project `demurrage` deployed from the repository at https://demurrage-tau.vercel.app. Optionally add GitHub secrets RPC_DEVNET, RPC_MAINNET, CRANK_KEYPAIR_JSON, RECORDER_KEYPAIR_JSON to enable the crank workflow.
-4. Record the video and voiceover. Script is in `SUBMISSION_SOLANA.md`.
-5. Optional: about 0.05 SOL and 1 USDC in a wallet you control for one mainnet pm-AMM receipt. Needs your explicit approval before any spend.
-6. Submit the form before Tue 8 Dec 2026, 4pm ET (9pm WAT).
+## 1. GitHub Actions secrets for the crank (steps)
+
+The crank workflow (`.github/workflows/crank.yml`) runs every 30 minutes on devnet. It refreshes the index mirror and settles expired windows. It needs four secrets. You already added the two RPC ones.
+
+Where: repository `0xkinno/demurrage` > Settings > Secrets and variables > Actions > New repository secret.
+
+| Secret name | Value | Where the value comes from |
+| --- | --- | --- |
+| `RPC_DEVNET` | devnet RPC URL | added |
+| `RPC_MAINNET` | mainnet RPC URL | added |
+| `CRANK_KEYPAIR_JSON` | the full JSON array inside `keys/crank.json` | the file `CRANK_KEYPAIR` points to in `.env.local` |
+| `RECORDER_KEYPAIR_JSON` | the full JSON array inside `keys/recorder.json` | the file `RECORDER_KEYPAIR` points to in `.env.local` |
+
+The recorder key and the key in `.env.local` are the same key. `.env.local` only stores the file path, the secret needs the file's contents. Both arrays were sent to you in chat. Paste each one as a single line, including the square brackets.
+
+Both are throwaway devnet keys holding about 0.1 SOL each.
+
+## 2. Branch protection
+
+Settings > Branches > Add rule for `main` > tick "Require status checks to pass" > add `Block Claude attribution`.
+
+## 3. Video and voiceover
+
+Script outline is in `SUBMISSION_SOLANA.md`.
+
+## 4. Submit the form
+
+Before Tue 8 Dec 2026, 4pm ET (9pm WAT).
+
+## Done
+
+- GitHub repository pushed, Vercel project deployed at https://demurrage-tau.vercel.app
+- Devnet program deployed and funded, rehearsal windows settled

@@ -1,64 +1,188 @@
+<div align="center">
+
+<img src="docs/assets/logo.svg" width="84" alt="Demurrage logo" />
+
 # Demurrage
 
-Put a ceiling on your Jupiter perp borrow bill. The market that pays you settles itself from the same number Jupiter uses to charge you.
+**Put a ceiling on your Jupiter perp borrow bill. The market that pays you settles itself from the same number that charged you.**
 
-Live: https://demurrage-tau.vercel.app
+[![Live demo](https://img.shields.io/badge/live%20demo-demurrage--tau.vercel.app-6B2EE6?style=for-the-badge)](https://demurrage-tau.vercel.app)
+[![CI](https://img.shields.io/github/actions/workflow/status/0xkinno/demurrage/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/0xkinno/demurrage/actions/workflows/ci.yml)
 
-Built for the Solana Foundation Perps and Prediction Markets hackathon, on the PREDICT pm-AMM.
+![Solana](https://img.shields.io/badge/Solana-16121F?logo=solana&logoColor=FF6A1F)
+![Anchor](https://img.shields.io/badge/Anchor-program-16121F)
+![pm-AMM](https://img.shields.io/badge/PREDICT-pm--AMM-6B2EE6)
+![Jupiter Perps](https://img.shields.io/badge/Jupiter-Perps-0C8F66)
+![Next.js](https://img.shields.io/badge/Next.js-15-16121F?logo=nextdotjs)
+![License](https://img.shields.io/badge/license-MIT-E6E2F3?labelColor=16121F)
 
-## The problem
+<img src="docs/screens/banner.png" alt="Demurrage: a cargo ship at a night berth under a ceiling line, with the headline Put a ceiling on your borrow bill" width="100%" />
 
-Every hour you hold a perp on Jupiter you pay a borrow fee. The rate comes from a utilization curve, it moves, and it is taken out of your collateral. You cannot buy protection against it today.
+</div>
+
+---
+
+## The bill nobody can price
+
+Hold a perp on Jupiter and you pay a borrow fee every hour. The rate is set by a utilization curve, it moves with the pool, and it is taken out of your collateral. So while the chart sits still, your liquidation price walks toward you.
+
+Here is the arithmetic on a 10,000 USD position (illustrative figures, same formula the app uses):
+
+| Rate | One week of borrow fee |
+| --- | --- |
+| 12.35% a year (SOL today) | about 23.70 USD |
+| 45% a year (utilization spike) | about 86.30 USD |
+
+You can see this bill on Jupiter. You could not, until now, cap it.
 
 ## What Demurrage does
 
-A window is a pm-AMM group market. Each leg is a band of the realized annual borrow rate, for example 12.5% to 25%. A trader buys the bands above the ceiling they care about. If the rate stays under the ceiling, the premium is lost. If it goes over, the bands pay.
+Three moves, one number.
 
-Nobody resolves the window by hand. An Anchor program owns the pm-AMM authority as a PDA. It reads Jupiter's custody account, computes the realized rate over the window, and resolves the group in the same transaction. Anyone can call it. The settlement basis against Jupiter's own bill is 0 bps.
+1. **Read your bill.** Paste any address. The app decodes each Jupiter position from its raw account bytes and shows what you paid, what you pay now and the week ahead.
+2. **Cap it.** A window is a pm-AMM group market. Every leg is a band of the annual borrow rate. Buy the bands above your ceiling, in one signature.
+3. **Let it settle itself.** When the window ends, anyone presses Settle. An Anchor program reads Jupiter's own interest index twice, divides, and resolves the group by CPI. Nobody decides who won, because the program's PDA is the pm-AMM authority.
+
+> The account that bills you also settles you. `size x (I_end - I_start) / 1e9` is your bill, and the same subtraction is the settlement rate. The gap between what pays and what hurts is zero by construction.
+
+## A look around
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/screens/shot-bill.png" alt="Your bill: a live Jupiter position with the fee matched to Jupiter's own number" /><br /><sub><b>Your bill.</b> A real position, decoded from raw bytes. The fee matches Jupiter's to the cent.</sub></td>
+    <td width="50%" valign="top"><img src="docs/screens/shot-windows.png" alt="Windows: pm-AMM group markets on the SOL borrow rate with live band prices" /><br /><sub><b>Windows.</b> One pm-AMM group per window. Band prices always sum to one.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/screens/shot-window.png" alt="A settled window with the Rule card and in-browser recompute" /><br /><sub><b>Receipt.</b> The Rule card and a browser recompute from the stored index bytes.</sub></td>
+    <td width="50%" valign="top"><img src="docs/screens/shot-proof.png" alt="Proof page with generated numbers" /><br /><sub><b>Proof.</b> Every number is generated from the repository, none typed by hand.</sub></td>
+  </tr>
+</table>
+
+## Why it can be a real product
+
+- **A real user and a real problem.** Perp holders pay a borrow fee they cannot hedge. JLP holders earn that fee and are naturally on the other side, so a market has two willing sides from day one.
+- **A reason it lives on Solana.** Settlement is one transaction: Jupiter's custody account goes in, a pm-AMM resolve CPI comes out. That composition needs both programs on one chain with public account state.
+- **One wedge.** One index (Jupiter's borrow rate), one product (a ceiling), one gesture (Cap it).
+
+## How settlement works
 
 ```mermaid
 flowchart LR
-  J[Jupiter custody account<br/>cumulative_interest_rate] --> D[Demurrage program]
-  D -->|CPI resolve_group, PDA signs| P[pm-AMM group market]
-  T[Trader buys bands above ceiling] --> P
-  P -->|winning band pays| T
+  J["Jupiter custody account<br/>cumulative_interest_rate"] --> D["Demurrage program<br/>reads twice, divides"]
+  D -->|"CPI resolve_group<br/>PDA signs"| P["pm-AMM group market<br/>one leg per rate band"]
+  T["Trader buys bands above the ceiling"] --> P
+  L["JLP holder deposits liquidity"] --> P
+  P -->|"winning band pays 1 for 1"| T
 ```
 
-## Devnet rehearsal
+```mermaid
+sequenceDiagram
+  participant W as Window opens
+  participant M as Market (pm-AMM)
+  participant K as Anyone
+  participant D as Demurrage
+  participant J as Jupiter custody
+  W->>D: read I_start, create group and legs by CPI
+  M-->>M: trade bands for the window
+  K->>D: settle after expiry
+  D->>J: read I_end
+  D->>M: resolve_group(winning band), PDA signs
+  M-->>K: claim_winnings
+```
 
-Program `Ava95K86GA1W7MgLYApB78TrsGQSXbhEd1XKs39hu5VC` runs on devnet in IndexMirror mode. A recorder copies the mainnet SOL custody index, with source slot and signature, into a mirror account. Windows open, trade, settle and pay out end to end. Settlement is called by an outsider key and by a crank key. The program PDA is the only pm-AMM authority. Every devnet screen carries the label "Rehearsal on devnet: index copied from mainnet."
+### The Rule card
 
-## Rule card
+Every window page shows this, so nothing is hidden.
 
-Every window page shows this.
-
-- Realized rate: `R = (I_end - I_start) * 10,000 * 31,536,000 / (1e9 * (t_settle - t_start))`, annual bps, rounded down.
-- Bands are half-open: `[edge_i, edge_{i+1})`. A rate exactly on an edge belongs to the higher band.
-- Account read: the custody account of the collateral asset, `cumulative_interest_rate` at byte offset 262 (u128) and `last_update` at 278 (i64).
+- Realized rate: `R = (I_end - I_start) x 10,000 x 31,536,000 / (1e9 x (t_settle - t_start))`, annual basis points, rounded down.
+- Bands are half-open: `[edge_i, edge_i+1)`. A rate exactly on an edge belongs to the higher band.
+- Account read: the Jupiter custody account of the collateral asset. `cumulative_interest_rate` is a u128 at byte 262, `last_update` an i64 at byte 278.
 - Each window page also shows a live line: "if it settled now: band N".
 
-## Truth table
+## Proof, not promises
 
 | Claim | Where it runs | Evidence |
 | --- | --- | --- |
-| Fee math equals Jupiter's bill | Mainnet, read only, live positions | `docs/FACTS.json` golden section |
-| Program resolves a real pm-AMM group by CPI | Mainnet fork against real pm-AMM and Metaplex binaries | `scripts/fork/fork.test.ts` |
-| Program reads real Jupiter custody bytes | Mainnet fork with the live SOL custody account | fork test "live bytes" |
-| Devnet windows | Devnet, index copied from mainnet by a recorder | Labelled "Rehearsal on devnet: index copied from mainnet." |
-| Mainnet self-settling program | Not deployed. A documented next step | Size and rent measured in `docs/FACTS.json` |
+| Our fee equals Jupiter's bill | Live Jupiter positions, read only | `docs/FACTS.json`, golden section |
+| The program resolves a real pm-AMM group by CPI | Fork with the real pm-AMM and Metaplex binaries | `scripts/fork/fork.test.ts` |
+| The program reads real Jupiter custody bytes | Fork with the live SOL custody account | fork test "live bytes" |
+| Windows open, trade, settle and pay out | Devnet rehearsal, index copied from the Jupiter custody by a recorder | `data/devnet-rehearsal.json`, `/receipts` |
+| Anyone can settle | Settled by an outsider key and by a crank key | `/receipts` |
+| Every settlement recomputes in your browser | Receipts page | Recompute button |
 
-Program: devnet and mainnet fork, against real Jupiter and pm-AMM bytes.
+Program: devnet, and a fork against real Jupiter and pm-AMM bytes.
 
-## Numbers
-
-Every figure below is generated by `scripts/facts.ts` into `docs/FACTS.json` and shown on the Proof page.
+Generated by `scripts/facts.ts` and `scripts/render-docs.ts` from the repository. Never typed:
 
 <!-- facts:start -->
 - Live Jupiter positions checked against Jupiter's own fee: 6. Largest difference: 0.000009 USD.
-- Mainnet fork sweep: 4 of 4 bands settled to the expected band and paid the winning side. Resolver keys used: 0.
+- Fork sweep with real binaries: 4 of 4 bands settled to the expected band and paid the winning side. Resolver keys used: 0.
 - Settle transaction: 424 bytes, 31251 compute units.
 - Program size: 253336 bytes (SBF v3). Rent exempt minimum: 1.766 SOL. A four-band window costs 0.166 SOL.
 - Jupiter index recorder: 118 readings, 85 distinct updates, gaps 2 to 78 seconds (median 27).
-- Devnet program Ava95K86GA1W7MgLYApB78TrsGQSXbhEd1XKs39hu5VC: 4 windows opened, 4 settled, 4 of 4 recomputed from raw index bytes and matching. Non-PDA resolver authorities: 0. Rehearsal: index copied from mainnet.
-- Commits: 12, authors: 0xkinno.
+- Devnet program Ava95K86GA1W7MgLYApB78TrsGQSXbhEd1XKs39hu5VC: 5 windows opened, 4 settled, 4 of 4 recomputed from raw index bytes and matching. Non-PDA resolver authorities: 0. Rehearsal: index copied from mainnet.
+- Lookup table: 2 band buys in one transaction, 412 bytes with the table against 934 bytes without, 1236418 compute units.
+- Replay of the recorded SOL index: 5205 windows of 330 seconds or more over 40 minutes, realized rate 1240 to 1246 bps, band counts 5205 / 0 / 0 / 0.
+- Commits: 16, authors: 0xkinno.
 <!-- facts:end -->
+
+## Why the pm-AMM
+
+A cap is a time-bounded digital payout. pm-AMM liquidity follows `L_eff = L0 x sqrt(T - t)` with uniform loss-versus-rebalancing, so the pool keeps quoting through the window, which is exactly when a holder needs it. Group markets turn rate bands into one coherent categorical market whose prices sum to one. A subsidy-funded LMSR does not fit a thin new market, a constant-product pool misprices bounded outcomes, and an order book would be empty at this size.
+
+The pm-AMM is the market, the liquidity and the settlement target here, not a side feature:
+
+- Our program is the pm-AMM authority (a PDA). It creates every leg and the group by CPI and resolves the group by CPI from on-chain data.
+- LPs deposit with `deposit_liquidity` from their own wallets. Traders `swap` and `claim_winnings`.
+- The program moves no user funds.
+
+## Extras that shipped
+
+- **Share a cap.** A Solana Action at `/api/actions/cap` turns any window and band into a link a wallet can sign. A buy through it was confirmed on devnet.
+- **Lookup table.** Two band buys fit one transaction with an address lookup table (numbers above).
+- **Five indexes.** The same program takes the SOL, ETH, BTC, USDC and USDT custodies. The recorder mirrors all five.
+- **Replay.** `scripts/backtest.ts` replays recorded index readings through the band logic.
+
+## Under the hood
+
+```
+programs/demurrage   Anchor program: index math, open_window, add_leg, settle, cascade, mirror_update
+packages/core        Index math, bands, cap planner, pm-AMM quote port (0 bps error against the real binary)
+packages/jupiter     Custody and position decoders from raw account bytes
+packages/client      Instruction builders, PDAs, account decoders
+apps/web             Next.js app, Lightweight Charts, framer-motion
+scripts              Fork tests, devnet recorder, rehearsal, settle crank, facts generator
+docs                 Facts, proof, evidence
+```
+
+Two modes, one program: `JupiterCustody` reads Jupiter's account directly, `IndexMirror` reads a recorder's copy of it. Devnet uses the mirror and every devnet screen says so: "Rehearsal on devnet: index copied from mainnet."
+
+## Run it
+
+```bash
+pnpm install
+pnpm --filter @demurrage/core test
+pnpm --filter @demurrage/scripts test:fork
+pnpm --filter @demurrage/web dev
+```
+
+```bash
+cargo build-sbf --manifest-path programs/demurrage/Cargo.toml
+pnpm --filter @demurrage/scripts exec tsx devnet/record.ts 1 1 all
+pnpm --filter @demurrage/scripts exec tsx devnet/rehearse.ts open
+```
+
+## Built during the hackathon
+
+Everything here was written during the event: the program, the math packages, the fork suite, the app, the recorder and crank, the Solana Action and the docs. Open-source pieces used: Anchor, `@pm-amm/sdk`, `@solana/web3.js`, Next.js, framer-motion and Lightweight Charts.
+
+## Honest limits
+
+- A four-band window costs about 0.166 SOL in rent on the pm-AMM side, so windows are opened by whoever sells caps.
+- The SOL custody sits near 7.5% utilization, on the flat part of its curve. Windows land in the lowest band until utilization rises. The replay above shows exactly that.
+- Beta markets carry no borrow fee, so the product targets the SOL, ETH and BTC markets.
+- Tickets are limited by seed depth. A 10 mUSDC buy on the top leg failed on a thin seed while 2 and 5 mUSDC went through.
+
+## License
+
+MIT, by [0xkinno](https://github.com/0xkinno).

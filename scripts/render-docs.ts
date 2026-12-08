@@ -9,7 +9,7 @@ const sweep: any[] = facts.fork?.sweep ?? [];
 const bandsOk = sweep.filter((s) => s.claimedBaseUnits && s.claimedBaseUnits !== "0").length;
 const lines: string[] = [];
 if (facts.golden) lines.push(`- Live Jupiter positions checked against Jupiter's own fee: ${facts.golden.positions}. Largest difference: ${usd(facts.golden.maxAbsDiffMicroUsd)} USD.`);
-lines.push(`- Mainnet fork sweep: ${bandsOk} of ${sweep.length} bands settled to the expected band and paid the winning side. Resolver keys used: ${facts.resolver_keys_fork}.`);
+lines.push(`- Fork sweep with real binaries: ${bandsOk} of ${sweep.length} bands settled to the expected band and paid the winning side. Resolver keys used: ${facts.resolver_keys_fork}.`);
 if (facts.fork?.txBytes?.settle) lines.push(`- Settle transaction: ${facts.fork.txBytes.settle.bytes} bytes, ${facts.fork.computeUnits.settle} compute units.`);
 lines.push(`- Program size: ${facts.program.bytesSbfV3} bytes (SBF v3). Rent exempt minimum: ${(facts.program.rentExemptLamportsApprox / 1e9).toFixed(3)} SOL. A four-band window costs ${(facts.program.rentPerFourBandWindowLamports / 1e9).toFixed(3)} SOL.`);
 if (facts.indexRecorder) lines.push(`- Jupiter index recorder: ${facts.indexRecorder.readings} readings, ${facts.indexRecorder.updatesObserved} distinct updates, gaps ${facts.indexRecorder.gapSeconds.min} to ${facts.indexRecorder.gapSeconds.max} seconds (median ${facts.indexRecorder.gapSeconds.median}).`);
@@ -17,6 +17,14 @@ const d = facts.devnet;
 if (d?.deployed === true) {
   lines.push(`- Devnet program ${facts.program.id}: ${d.windows} windows opened, ${d.settlements_total} settled, ${d.settlements_recomputed_match} of ${d.settlements_total} recomputed from raw index bytes and matching. Non-PDA resolver authorities: ${d.resolver_keys}. Rehearsal: index copied from mainnet.`);
 }
+try {
+  const alt = JSON.parse(readFileSync("data/alt-results.json", "utf8"));
+  lines.push(`- Lookup table: ${alt.bands} band buys in one transaction, ${alt.v0Bytes} bytes with the table against ${alt.legacyBytes} bytes without, ${alt.computeUnits} compute units.`);
+} catch {}
+try {
+  const bt = JSON.parse(readFileSync("data/backtest.json", "utf8"));
+  lines.push(`- Replay of the recorded SOL index: ${bt.windows} windows of 330 seconds or more over ${(bt.spanSeconds / 60).toFixed(0)} minutes, realized rate ${bt.minBps} to ${bt.maxBps} bps, band counts ${bt.bandCounts.join(" / ")}.`);
+} catch {}
 lines.push(`- Commits: ${facts.build.commits}, authors: ${facts.build.authors.join(", ")}.`);
 const block = `<!-- facts:start -->\n${lines.join("\n")}\n<!-- facts:end -->`;
 for (const f of ["README.md", "docs/PROOF.md"]) {

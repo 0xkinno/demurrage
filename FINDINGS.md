@@ -14,7 +14,7 @@
 ## Pre-registered questions
 
 1. Does the program's rate equal Jupiter's bill? Yes, within rounding.
-2. Can a PDA authority resolve a pm-AMM group? Yes, on a mainnet fork with the real binary.
+2. Can a PDA authority resolve a pm-AMM group? Yes, on a fork with the real binary.
 3. Does the rate jump on SOL today? No. Utilization is far below the kink. Recorded, not hidden.
 
 ## Devnet notes
