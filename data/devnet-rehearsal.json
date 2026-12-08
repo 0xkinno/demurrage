@@ -1,0 +1,23 @@
+{
+  "windows": [
+    {
+      "id": 1,
+      "groupId": "1796712504617",
+      "endTs": 1796712864,
+      "legs": [
+        "Gy8Mdz8mpSVWq7Uvndfh1DpmEDXWn412DhFQ6qHmEGPV",
+        "CHNq6NWEXf8zjSiLqcMP3akc1boxeJfYeBxdDQCPRpN2",
+        "AWxMBqwGPeNg5kYzpeftQ9E91VxNJE7pQxAixiR7Hkh3",
+        "GzQLeA1ZWyRgJE9dBEv9sQvWyRRCBy3W4fxYmYrqKE88"
+      ],
+      "sigs": {
+        "note": "resumed after a compute budget retry",
+        "buys": [
+          "3fffx8BuZsXnXn8DrHET8xau3v2UNHHZkNNk6gUpy8xXhdJ5FfLvFLtYKtkSCoqroh6zEgWZZTTzpdQmu4fJsPxP",
+          "3AFR2GxWg5sEnidYZaLE2b17rSQxsKMTgJU7aUdht2ErYKsq389DfurhrKQ3p1JjDwfC2m6eWZU2nnF7QeQCJa51"
+        ]
+      },
+      "label": "Rehearsal on devnet: index copied from mainnet."
+    }
+  ]
+}

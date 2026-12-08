@@ -1,0 +1,26 @@
+name: crank
+# Devnet only. Refreshes the index mirror from mainnet and settles expired windows.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+jobs:
+  crank:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @demurrage/scripts exec tsx devnet/settle.ts
+        env:
+          RPC_DEVNET: ${{ secrets.RPC_DEVNET }}
+          RPC_MAINNET: ${{ secrets.RPC_MAINNET }}
+          DEMURRAGE_PROGRAM_ID: Ava95K86GA1W7MgLYApB78TrsGQSXbhEd1XKs39hu5VC
+          CRANK_KEYPAIR_JSON: ${{ secrets.CRANK_KEYPAIR_JSON }}
+          RECORDER_KEYPAIR_JSON: ${{ secrets.RECORDER_KEYPAIR_JSON }}
