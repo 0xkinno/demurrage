@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Fraunces"; src: url("/fonts/Fraunces-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/fonts/Satoshi-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/fonts/Satoshi-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/fonts/Satoshi-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/fonts/IBMPlexMono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/fonts/IBMPlexMono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+@theme {
+  --color-paper: #F2F0EB;
+  --color-ink: #16121F;
+  --color-violet: #6B2EE6;
+  --color-ember: #FF6A1F;
+  --color-green: #0C8F66;
+  --color-mist: #E6E2F3;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root { color-scheme: light; }
+html { background: var(--color-paper); scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans); color: var(--color-ink); background: var(--color-paper);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; min-height: 100dvh; overflow-x: hidden;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+::selection { background: color-mix(in srgb, var(--color-violet) 25%, transparent); }
+:focus-visible { outline: 2px solid var(--color-violet); outline-offset: 3px; border-radius: 6px; }
+
+.display { font-family: var(--font-display); font-variation-settings: "opsz" 144, "SOFT" 50; font-weight: 750; letter-spacing: -0.02em; line-height: 1.02; }
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.label { font-family: var(--font-mono); font-weight: 500; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--color-ink) 62%, transparent); }
+.mono { font-family: var(--font-mono); }
+.hair { border-color: color-mix(in srgb, var(--color-ink) 12%, transparent); }
+
+.glow-violet { background: radial-gradient(60% 60% at 50% 50%, color-mix(in srgb, var(--color-violet) 14%, transparent), transparent 70%); }
+.glow-ember { background: radial-gradient(60% 60% at 50% 50%, color-mix(in srgb, var(--color-ember) 10%, transparent), transparent 70%); }
+
+/* Ledger stub card: dashed stitched border, cursor-following glow, lift */
+.card {
+  --x: 50%; --y: 50%;
+  position: relative; border-radius: 22px; padding: 22px;
+  background: color-mix(in srgb, white 55%, var(--color-paper));
+  border: 1.5px dashed color-mix(in srgb, var(--color-ink) 22%, transparent);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+  overflow: hidden; isolation: isolate;
+}
+.card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 200ms ease;
+  background: radial-gradient(320px circle at var(--x) var(--y), color-mix(in srgb, var(--color-violet) 14%, transparent), transparent 65%);
+}
+.card.lift:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -22px color-mix(in srgb, var(--color-violet) 45%, transparent); border-color: color-mix(in srgb, var(--color-violet) 45%, transparent); }
+.card.lift:hover::before { opacity: 1; }
+.card-solid { border-style: solid; border-width: 1px; border-color: color-mix(in srgb, var(--color-ink) 12%, transparent); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border-radius: 14px;
+  font-weight: 700; font-size: 15px; letter-spacing: -0.005em; cursor: pointer; transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, opacity 160ms ease;
+  border: 1px solid transparent; white-space: nowrap; user-select: none;
+}
+.btn:active { transform: scale(.98); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn-primary { background: var(--color-violet); color: white; box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--color-violet) 80%, transparent), inset 0 1px 0 rgba(255,255,255,.22); }
+.btn-primary:hover:not([disabled]) { background: #5b22d1; box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--color-violet) 85%, transparent), inset 0 1px 0 rgba(255,255,255,.25); }
+.btn-ghost { background: color-mix(in srgb, white 60%, transparent); color: var(--color-ink); border-color: color-mix(in srgb, var(--color-ink) 16%, transparent); }
+.btn-ghost:hover:not([disabled]) { background: white; }
+.btn-ember { background: var(--color-ember); color: #1b0d03; }
+.btn-ember:hover:not([disabled]) { filter: brightness(1.05); }
+.btn-sm { min-height: 38px; padding: 0 14px; font-size: 14px; border-radius: 12px; }
+
+.input {
+  width: 100%; min-height: 48px; border-radius: 14px; padding: 0 16px; background: white; border: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+  font-family: var(--font-mono); font-size: 14px; color: var(--color-ink); transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.input:focus { outline: none; border-color: var(--color-violet); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-violet) 14%, transparent); }
+
+.pill { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 500;
+  background: color-mix(in srgb, white 70%, transparent); border: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent); }
+.dot { width: 8px; height: 8px; border-radius: 99px; background: var(--color-green); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-green) 18%, transparent); }
+.dot-ember { background: var(--color-ember); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-ember) 22%, transparent); }
+
+.track { height: 8px; border-radius: 99px; background: var(--color-mist); overflow: hidden; }
+.rule-card { background: var(--color-ink); color: var(--color-paper); border-radius: 22px; padding: 24px; }
+.rule-card .label { color: color-mix(in srgb, var(--color-paper) 60%, transparent); }
+.rule-card code { font-family: var(--font-mono); font-size: 13px; color: #ffd9c4; }
+.kbd { font-family: var(--font-mono); font-size: 12px; padding: 2px 8px; border-radius: 8px; background: var(--color-mist); }
+.link { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--color-violet) 45%, transparent); text-underline-offset: 3px; }
+.link:hover { text-decoration-color: var(--color-violet); }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media (max-width: 760px) { .card { padding: 18px; border-radius: 20px; } }

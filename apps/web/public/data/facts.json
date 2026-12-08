@@ -1,0 +1,297 @@
+{
+  "generatedAt": "2026-12-08T05:59:11.393Z",
+  "generator": "scripts/facts.ts",
+  "build": {
+    "firstCommit": "2026-12-08T05:35:29+00:00",
+    "commits": 3,
+    "authors": [
+      "0xkinno"
+    ]
+  },
+  "program": {
+    "id": "Ava95K86GA1W7MgLYApB78TrsGQSXbhEd1XKs39hu5VC",
+    "bytesSbfV3": 253336,
+    "bytesSbfV0": 275184,
+    "rentExemptLamportsApprox": 1765564080,
+    "rentPerFourBandWindowLamports": 165830720
+  },
+  "fork": {
+    "cluster": "mainnet fork (LiteSVM)",
+    "programs": {
+      "pmAmm": "mainnet binary",
+      "metaplex": "mainnet binary",
+      "jupiter": "real SOL custody bytes"
+    },
+    "computeUnits": {
+      "open_window": 46534,
+      "add_leg": [
+        175399,
+        172401,
+        181401,
+        176901
+      ],
+      "settle": 31251
+    },
+    "txBytes": {
+      "open_window": {
+        "bytes": 553
+      },
+      "add_leg": {
+        "bytes": 730
+      },
+      "settle": {
+        "bytes": 424
+      }
+    },
+    "sweep": [
+      {
+        "band": 0,
+        "targetBps": 600,
+        "realizedBps": 599,
+        "settleCu": 31221,
+        "settleTxBytes": 424,
+        "yesTokensBought": "49354331",
+        "claimedBaseUnits": "49354331",
+        "lagSeconds": 90,
+        "window": 1,
+        "iStart": "1090767174",
+        "iEnd": "1091918030",
+        "tStart": 1796709549,
+        "tSettle": 1797314439,
+        "edges": [
+          1250,
+          2500,
+          5000
+        ],
+        "settleSig": "b12e9fe7595eab6a"
+      },
+      {
+        "band": 1,
+        "targetBps": 1800,
+        "realizedBps": 1799,
+        "settleCu": 31233,
+        "settleTxBytes": 424,
+        "yesTokensBought": "49354331",
+        "claimedBaseUnits": "49354331",
+        "lagSeconds": 90,
+        "window": 2,
+        "iStart": "1090767174",
+        "iEnd": "1094219742",
+        "tStart": 1797314439,
+        "tSettle": 1797919329,
+        "edges": [
+          1250,
+          2500,
+          5000
+        ],
+        "settleSig": "6ab8e8ccc0db58ee"
+      },
+      {
+        "band": 2,
+        "targetBps": 3500,
+        "realizedBps": 3499,
+        "settleCu": 31244,
+        "settleTxBytes": 424,
+        "yesTokensBought": "49354331",
+        "claimedBaseUnits": "49354331",
+        "lagSeconds": 90,
+        "window": 3,
+        "iStart": "1090767174",
+        "iEnd": "1097480501",
+        "tStart": 1797919329,
+        "tSettle": 1798524219,
+        "edges": [
+          1250,
+          2500,
+          5000
+        ],
+        "settleSig": "367bc892b128c53e"
+      },
+      {
+        "band": 3,
+        "targetBps": 8000,
+        "realizedBps": 7999,
+        "settleCu": 31251,
+        "settleTxBytes": 424,
+        "yesTokensBought": "49354331",
+        "claimedBaseUnits": "49354331",
+        "lagSeconds": 90,
+        "window": 4,
+        "iStart": "1090767174",
+        "iEnd": "1106111922",
+        "tStart": 1798524219,
+        "tSettle": 1799129109,
+        "edges": [
+          1250,
+          2500,
+          5000
+        ],
+        "settleSig": "6cdac2eb7a337c85"
+      }
+    ],
+    "refusals": [
+      {
+        "case": "second init_config",
+        "err": "account already in use"
+      },
+      {
+        "case": "settle before expiry",
+        "err": "NotExpired"
+      },
+      {
+        "case": "wrong custody (USDC custody for a SOL window)",
+        "err": "IndexMismatch"
+      },
+      {
+        "case": "lookalike custody under another owner",
+        "err": "IndexMismatch"
+      },
+      {
+        "case": "index went backwards",
+        "err": "IndexWentBackwards"
+      },
+      {
+        "case": "custody account not owned by Jupiter (DEM_SABOTAGE=index)",
+        "err": "WrongOwner"
+      },
+      {
+        "case": "settle twice",
+        "err": "AlreadySettled"
+      },
+      {
+        "case": "duration under 330 s",
+        "err": "BadDuration"
+      },
+      {
+        "case": "edges not ascending",
+        "err": "BadEdges"
+      },
+      {
+        "case": "edges start at zero",
+        "err": "BadEdges"
+      },
+      {
+        "case": "custody not on allowlist",
+        "err": "CustodyNotAllowed"
+      },
+      {
+        "case": "allowlisted address, wrong owner",
+        "err": "WrongOwner"
+      },
+      {
+        "case": "mirror_update on a Jupiter-mode deployment",
+        "err": "MirrorDisabled"
+      },
+      {
+        "case": "open_window while paused",
+        "err": "Paused"
+      },
+      {
+        "case": "set_paused by non-admin",
+        "err": "ConstraintHasOne"
+      },
+      {
+        "case": "settle while paused",
+        "err": null,
+        "note": "allowed by design"
+      }
+    ],
+    "quoteCheck": [
+      {
+        "usdcIn": 5000000,
+        "actual": 17808376,
+        "quote": 17808374,
+        "quoteNoRescale": 23823390,
+        "errBps": 0
+      },
+      {
+        "usdcIn": 20000000,
+        "actual": 51222682,
+        "quote": 51222681,
+        "quoteNoRescale": 51222681,
+        "errBps": 0
+      },
+      {
+        "usdcIn": 60000000,
+        "actual": 94230428,
+        "quote": 94230421,
+        "quoteNoRescale": 94230421,
+        "errBps": 0
+      }
+    ],
+    "liveBytesSettle": {
+      "iStart": "1096767174",
+      "iEnd": "1096781328",
+      "realizedBps": 1234,
+      "band": 0
+    },
+    "resolver": {
+      "authorityPda": "BkeGzeXWy9oCntUowVRib4DgduS27snS5gTspAHQVkWj",
+      "authorityIsOnCurve": false,
+      "settles": 4,
+      "settlesSignedByAuthority": 0,
+      "settlerWasNeverProgramKey": true
+    },
+    "settlements": 5,
+    "bandsCovered": 4,
+    "maxQuoteErrorBps": 0
+  },
+  "resolver_keys_fork": 0,
+  "golden": {
+    "positions": 6,
+    "maxAbsDiffMicroUsd": 9,
+    "maxDiffUsdOfSize": 2.2106393513642817e-9,
+    "rows": [
+      {
+        "size": 904.715642,
+        "ours": 89009,
+        "theirs": 89011,
+        "diffMicroUsd": -2
+      },
+      {
+        "size": 1144.639672,
+        "ours": 1249030,
+        "theirs": 1249032,
+        "diffMicroUsd": -2
+      },
+      {
+        "size": 8561.796571,
+        "ours": 45011479,
+        "theirs": 45011488,
+        "diffMicroUsd": -9
+      },
+      {
+        "size": 1261.618928,
+        "ours": 8841556,
+        "theirs": 8841558,
+        "diffMicroUsd": -2
+      },
+      {
+        "size": 2988.543834,
+        "ours": 84420,
+        "theirs": 84424,
+        "diffMicroUsd": -4
+      },
+      {
+        "size": 1455.671798,
+        "ours": 11804242,
+        "theirs": 11804244,
+        "diffMicroUsd": -2
+      }
+    ],
+    "source": "Jupiter perps API borrowFees vs size x (index_now - snapshot) / 1e9"
+  },
+  "indexRecorder": {
+    "custody": "SOL",
+    "samples": 55,
+    "updatesObserved": 43,
+    "gapSeconds": {
+      "min": 7,
+      "median": 28,
+      "max": 54
+    }
+  },
+  "devnet": {
+    "deployed": false
+  }
+}

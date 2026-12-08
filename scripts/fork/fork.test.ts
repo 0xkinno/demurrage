@@ -127,8 +127,12 @@ describe("mainnet fork: real pm-AMM + Metaplex binaries, real Jupiter custody by
       const paid = f.tokenBalance(trader.publicKey, f.mint) - before;
       expect(paid).toBeGreaterThan(0n);
       (results.sweep as any[]).push({ band, targetBps: Number(targets[band]), realizedBps: Number(w.realizedBps), settleCu: s.cu, settleTxBytes: s.size,
-        yesTokensBought: bought[band].toString(), claimedBaseUnits: paid.toString(), lagSeconds: Number(w.tSettle - w.endTs) });
+        yesTokensBought: bought[band].toString(), claimedBaseUnits: paid.toString(), lagSeconds: Number(w.tSettle - w.endTs),
+        window: id, iStart: w.iStart.toString(), iEnd: w.iEnd.toString(), tStart: Number(w.startTs), tSettle: Number(w.tSettle), edges: w.edges, settleSig: s.sig });
       (results.cu as any).settle = s.cu; (results.tx as any).settle = { bytes: s.size };
+      const rk = ((results as any).resolver ??= { authorityPda: authority.toBase58(), authorityIsOnCurve: PublicKey.isOnCurve(authority.toBytes()), settles: 0, settlesSignedByAuthority: 0, settlerWasNeverProgramKey: true });
+      rk.settles += 1; if (s.signers.includes(authority.toBase58())) rk.settlesSignedByAuthority += 1;
+      if (s.signers.includes(admin.publicKey.toBase58()) || s.signers.includes(recorder.publicKey.toBase58())) rk.settlerWasNeverProgramKey = false;
       setIndex(sol, w0.iStart, f.now); // leave custody state tidy for the next iteration
       void yes;
     }

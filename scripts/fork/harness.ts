@@ -14,7 +14,7 @@ export const PROGRAM_KEY = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(read
 export const JUP = new PublicKey("PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu");
 export const custodies = JSON.parse(readFileSync(resolve(ROOT, "fixtures/accounts/custodies.json"), "utf8")) as Record<string, { pubkey: string; owner: string; lamports: number; data: string; slot: number }>;
 
-export interface SendResult { ok: boolean; sig: string; cu: number; logs: string[]; errName: string | null; size: number }
+export interface SendResult { ok: boolean; sig: string; cu: number; logs: string[]; errName: string | null; size: number; signers: string[] }
 
 export class Fork {
   svm = new LiteSVM();
@@ -75,9 +75,9 @@ export class Fork {
     if (res instanceof FailedTransactionMetadata) {
       const logs = res.meta().logs();
       const m = logs.join("\n").match(/Error Code: (\w+)/);
-      return { ok: false, sig: "", cu: Number(res.meta().computeUnitsConsumed()), logs, errName: m ? m[1] : String(res.err()), size };
+      return { ok: false, sig: "", cu: Number(res.meta().computeUnitsConsumed()), logs, errName: m ? m[1] : String(res.err()), size, signers: signers.map((k) => k.publicKey.toBase58()) };
     }
-    return { ok: true, sig: Buffer.from(res.signature()).toString("hex").slice(0, 16), cu: Number(res.computeUnitsConsumed()), logs: res.logs(), errName: null, size };
+    return { ok: true, sig: Buffer.from(res.signature()).toString("hex").slice(0, 16), cu: Number(res.computeUnitsConsumed()), logs: res.logs(), errName: null, size, signers: signers.map((k) => k.publicKey.toBase58()) };
   }
   window(id: number) { return decodeWindow(Buffer.from(this.svm.getAccount(this.dem.pdas.window(id))!.data)); }
   ata(mint: PublicKey, owner: PublicKey) { return getAssociatedTokenAddressSync(mint, owner, true); }

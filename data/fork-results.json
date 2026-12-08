@@ -35,7 +35,18 @@
       "settleTxBytes": 424,
       "yesTokensBought": "49354331",
       "claimedBaseUnits": "49354331",
-      "lagSeconds": 90
+      "lagSeconds": 90,
+      "window": 1,
+      "iStart": "1090767174",
+      "iEnd": "1091918030",
+      "tStart": 1796709549,
+      "tSettle": 1797314439,
+      "edges": [
+        1250,
+        2500,
+        5000
+      ],
+      "settleSig": "b12e9fe7595eab6a"
     },
     {
       "band": 1,
@@ -45,7 +56,18 @@
       "settleTxBytes": 424,
       "yesTokensBought": "49354331",
       "claimedBaseUnits": "49354331",
-      "lagSeconds": 90
+      "lagSeconds": 90,
+      "window": 2,
+      "iStart": "1090767174",
+      "iEnd": "1094219742",
+      "tStart": 1797314439,
+      "tSettle": 1797919329,
+      "edges": [
+        1250,
+        2500,
+        5000
+      ],
+      "settleSig": "6ab8e8ccc0db58ee"
     },
     {
       "band": 2,
@@ -55,7 +77,18 @@
       "settleTxBytes": 424,
       "yesTokensBought": "49354331",
       "claimedBaseUnits": "49354331",
-      "lagSeconds": 90
+      "lagSeconds": 90,
+      "window": 3,
+      "iStart": "1090767174",
+      "iEnd": "1097480501",
+      "tStart": 1797919329,
+      "tSettle": 1798524219,
+      "edges": [
+        1250,
+        2500,
+        5000
+      ],
+      "settleSig": "367bc892b128c53e"
     },
     {
       "band": 3,
@@ -65,7 +98,18 @@
       "settleTxBytes": 424,
       "yesTokensBought": "49354331",
       "claimedBaseUnits": "49354331",
-      "lagSeconds": 90
+      "lagSeconds": 90,
+      "window": 4,
+      "iStart": "1090767174",
+      "iEnd": "1106111922",
+      "tStart": 1798524219,
+      "tSettle": 1799129109,
+      "edges": [
+        1250,
+        2500,
+        5000
+      ],
+      "settleSig": "6cdac2eb7a337c85"
     }
   ],
   "refusals": [
@@ -136,9 +180,16 @@
     }
   ],
   "rentPerWindowLamports": "165830720",
+  "resolver": {
+    "authorityPda": "BkeGzeXWy9oCntUowVRib4DgduS27snS5gTspAHQVkWj",
+    "authorityIsOnCurve": false,
+    "settles": 4,
+    "settlesSignedByAuthority": 0,
+    "settlerWasNeverProgramKey": true
+  },
   "liveBytesSettle": {
-    "iStart": "1096765420",
-    "iEnd": "1096779574",
+    "iStart": "1096767174",
+    "iEnd": "1096781328",
     "realizedBps": 1234,
     "band": 0
   },
