@@ -271,6 +271,94 @@
       },
       "claimedBaseUnits": "7112947",
       "paysAboveBand0": true
+    },
+    {
+      "id": 10,
+      "tight": true,
+      "custody": "SOL",
+      "edges": [
+        1230,
+        1240,
+        1260
+      ],
+      "groupId": "1796723527897",
+      "endTs": 1796896327,
+      "startTs": 1796723527,
+      "legs": [
+        "5KCWXKFZP1RYC7EA2UxkVUg3uuNupitDBf8mwT1tWWwG",
+        "F1dzPdjFdHCAJgPZKHcNJyFa9qkVrYJeeZAuW7oMMRg7",
+        "8FVK16jKD5CFYtJhGYYV3brW71fXbu6NW7Zx2GgLo1gA",
+        "8bxJsk9GzT9x4Se5SWVodSnFN5RfvR5dfHZpFW7rGb6P"
+      ],
+      "boughtLegs": [
+        2,
+        3
+      ],
+      "sigs": {
+        "mirror": "5MvUsj3XjpfFrU7WbyKyjt9zcB58dy3Eo5Bp5ueXxKbWvgB2suKYtvZPopgpiTa1CUC2TDRC8sjgmmuQBjhGzBZG",
+        "open": "UtEDBrcCAxSFuWd53KWhM46aHmmvYn9PtCPoAUVLVrNndo2KJ7SLmkB1JV9B65ZYx8D3WNt5hDVDHHY7AUU2Vzq",
+        "legs": [
+          "3ijHys6CunPdXHeSk9Gc6qumZcDzh9oQAhi8HZHCfgRjpYMKuHCrLXfWQZA62Brh6nKsb9JyTY9CEBLFU1qfCURr",
+          "3cWzjEKyXAeazQTHKnfVMsN2RWosGk4CT5AywuqoqWr1GzX6Ton6RcbjLLmz4dppZMiD3C8B2xGLjbypPNfgDdjW",
+          "Ag4uFMn3FCxLZfut65DNFCSYvzdidj57wXdnArqY9kfz4qbxuG82vByAGmWtgrWj7YZ1JEc6DPobBusjyMvBShL",
+          "Bwu9pTvSxEnf4QnPWaAMrYrpJ1kFj9uQpRLxD72eQPP4qsAGA8GcMQLmxJJgniUgcpiWX82wmtQVbkTmk16NbDu"
+        ],
+        "deposits": [
+          "5y4XS22dcpGmTkehg2db6rPVzha6n8Qu6d8uc12Xe16nqJNLb9JxeBb75AEqyxzSttd98Kv43FUMj2HrZMR395zg",
+          "2w8pGpUyorYJLoow2pjdeEub2VGVcsY83gCM9reGo83CbkXSXzwDpXgXSSBekEM3BkfDuTPLbf74goTLUfZwr4Gm",
+          "JHR93K6QA4UnCXGU42e9XkdDj4YYHkXJPUsbh4U5WZmtEgRio59z7MnW4LotMVjejZeveRNvSUr6973qNPtcwk8",
+          "3BBVC6mef9RiM3z5cjcNcMqsaGZB9JmydExNdv59XeQuoGAhhntP58P46HWztQ1omXqdbRjPN1EST5mpqNFHDX9W"
+        ],
+        "buys": [
+          "bWTQLP6bFySYM54cEGSa4EzPaEDnSn8k2cdfsfBnapGaAXD2x3T84A8a6QHxgjZh7h4eGmbpguCMjZ4SHWq6E4b",
+          "27AV9jbGGCpUhZALzMH6MnPUJ39pChg2WXUKwzLVtBZ7E8ijRMRkD6UwYsGR3Cwp6TLjxULQ9eK5JMoNY3A63wd5"
+        ]
+      },
+      "label": "Short rehearsal window, bands set around the live rate. Index copied from mainnet."
+    },
+    {
+      "id": 11,
+      "tight": true,
+      "custody": "USDC",
+      "edges": [
+        460,
+        500,
+        540
+      ],
+      "groupId": "1796723561444",
+      "endTs": 1796896361,
+      "startTs": 1796723561,
+      "legs": [
+        "HNGEaVvPUdaVjRXKzyCNYcwq7KnPKrRVipjU1abMj4zc",
+        "6Rp32VHmyu2bqsDvnmnNpas4ysdEQQBHqa6ZXMpLv6ME",
+        "HFx3sMgUnrVzfWpRpH6DfPKfD3sh695a2msBkMEcbv4H",
+        "36h53HGQ8i7C47DCBeHGJmDJZeDVgbZkmoYELpVbynCn"
+      ],
+      "boughtLegs": [
+        2,
+        3
+      ],
+      "sigs": {
+        "mirror": "3U6DkceFFetTsPL1Jv1EvgArknGq89hGhAYQiAV2eftVMjAEqYY73drnc61QGzSTAb5gR1h8AKnsteo1QsuKg5yK",
+        "open": "LGzto128bctRCKWYGgekRpwRfLnqpR4oM1okV62CTr8Ko8BsGs93qYJw5EpQiBn5Ns2mz2RBf1i3wHLtLyCZpa2",
+        "legs": [
+          "2rnuiN3YqUkp5azL5NyPJLhT4uDzNaNvnMzLEWdVuMdtbbnD4mpoM7De8kkf11FkvnpJUBJfyreKC1oAvgpeCTHK",
+          "2QwoxZMV4a1D2i5eNYCBsYYzKdU18aeGU92fJ4men1rHnY2EMfAv5zBPLMRXp32ZLn3zEftbMUTgmoghafJiipuF",
+          "3wmsACJT4njJCU7ji4oqNWqRAus4sCqz7gUkpaaQtkfJXwQ4DpDZ7uKvvK3HK36U4EtPFaT26ByQcpFtJw7EJw25",
+          "2hyCBWcemH3sZvbQ7XAk2w6huEXCByRyQZqwKnAjjpRkj7hukcg5dRgGV2ACfwBGq9G2vs3wpzEt8W31nJpphj98"
+        ],
+        "deposits": [
+          "3s2SatyxceyLBpRQSkaSC3xYAfWzUUZvRudeGPN7bVoQmEzntvsSCgvbJ28RNAyTREc4J71vWKNerbiWEdsDJxKD",
+          "2r8qgn2ZHeuQQLJVxaHgir6uK1mdBiLfTvbpw5drGuLZxv9ACKcgJWfVz9mYcufydjFsg8gVnmYYuwCT5bF1463d",
+          "58zAcUEZ6Neu21yAa7JSpBUzTGBRW9v1LQQiBd1oRiW5BVfawRSHG8A26Bzy2KbsHvoVTK3BsZzFjkej9j28XWaz",
+          "2QKwkrbWxqBqz978KSPvmbwEqg4NNwdDdJDtS2DnHFgmg9yGk26vXgPFWJqC5kGxhVfHeehRkTVfHTEjZMBjg8vS"
+        ],
+        "buys": [
+          "2Ej3YktSvsJ3R6b8zVDqoEyeyKrvpbYvCqJJMFYtCJGEHhRSyMH2RJ2yGErV7hM1dk6AjLmD1obMqVMDeWXQK2cy",
+          "34JKibwDP9YsTCnJ4NmohxdXpUan8zxN1WSgtS2jV7iWhwvfwZg5epU1VpRv5UuyjpZQuD5FDQhRXnRDDw5WUhBV"
+        ]
+      },
+      "label": "Short rehearsal window, bands set around the live rate. Index copied from mainnet."
     }
   ]
 }
