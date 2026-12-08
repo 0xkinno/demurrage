@@ -5,14 +5,16 @@ import { rpcUrl } from "@/lib/server";
 // Devnet may send transactions (rehearsal). Mainnet is read-only by construction.
 const READ = new Set(["getAccountInfo", "getMultipleAccounts", "getBalance", "getTokenAccountBalance", "getTokenAccountsByOwner", "getLatestBlockhash", "getBlockHeight",
   "getSignatureStatuses", "getTransaction", "getSlot", "getBlockTime", "getRecentPrioritizationFees", "getMinimumBalanceForRentExemption", "getFeeForMessage",
-  "getProgramAccounts", "getSignaturesForAddress", "getEpochInfo", "isBlockhashValid", "getVersion", "getTokenSupply", "getHealth"]);
-const WRITE = new Set(["sendTransaction", "simulateTransaction"]);
+  "getSignaturesForAddress", "getEpochInfo", "isBlockhashValid", "getVersion", "getTokenSupply", "getHealth"]);
+const WRITE = new Set(["sendTransaction", "simulateTransaction", "getProgramAccounts"]); // getProgramAccounts is heavy, so devnet only
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ cluster: string }> }) {
   const { cluster } = await params;
   if (cluster !== "mainnet" && cluster !== "devnet") return NextResponse.json({ error: "unknown cluster" }, { status: 404 });
   const body = await req.json().catch(() => null);
   const calls = Array.isArray(body) ? body : [body];
+  if (calls.length > 20) return NextResponse.json({ error: "too many calls in one batch" }, { status: 413 });
+  if (Number(req.headers.get("content-length") ?? 0) > 200_000) return NextResponse.json({ error: "request too large" }, { status: 413 });
   for (const c of calls) {
     const m = c?.method as string | undefined;
     if (!m || !(READ.has(m) || (cluster === "devnet" && WRITE.has(m)) || (cluster === "mainnet" && m === "simulateTransaction")))

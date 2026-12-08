@@ -2,7 +2,9 @@
   "sigs": {
     "create": "43y9fiJsFMcc3ZVyn3iqFZEDzJMRVZC4ARwhyLJT4mqMiESFREC7CHL9UPp3YW6pnPaAVeFrr761qxxJCpX72gv5",
     "seed": "KWAjz68PRNywZwnBtkeCMmTari99dnaAEr9hQchjRGADCwNKjUb2iwEdZys643uWC4mhKpRmohX21dcE9VqSvS2",
-    "buy": "2MqdMs6BDuVo6GnTUxYx2o67E9dnGcBhx9Cv4nV8pPrv1es5MefKTWKGBL9w6rHxnHDaNfxocvTpwbefh7u2X35P"
+    "buy": "2MqdMs6BDuVo6GnTUxYx2o67E9dnGcBhx9Cv4nV8pPrv1es5MefKTWKGBL9w6rHxnHDaNfxocvTpwbefh7u2X35P",
+    "resolve": "2PqbW8uTbbYyJ8sLYjw6HkmhUYfYBehTGn3CDgZWxPusyhLXKCPpGBAhHa69BtuWQvc4zPugBq4bmks1QjhNLamf",
+    "claim": "yn9PUuSQbqy95UM4Tgdje4k9msFUCGV8iMnRFNko6fuEQj86ovXdmpzuybKPe1NeY8uEaivnnSfpfxPn3Qt1XAp"
   },
   "receipt": {
     "label": "mainnet receipt, settled by key, same math",
@@ -26,5 +28,23 @@
     "buyUnits": "15000",
     "seedUnits": "80000"
   },
-  "spentLamports": 38369040
+  "spentLamports": 38369040,
+  "settlement": {
+    "realizedBps": "1250",
+    "band": 1,
+    "side": "yes",
+    "endIndex": {
+      "slot": 478944189,
+      "t": 1796722748,
+      "cumulative": "1090819060",
+      "lastUpdate": 1796722726,
+      "index": "1090819146"
+    }
+  },
+  "claimedUnits": "27856",
+  "recompute": {
+    "realizedBps": "1250",
+    "band": 1,
+    "match": true
+  }
 }

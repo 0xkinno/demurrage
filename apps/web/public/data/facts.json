@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-08T09:27:41.977Z",
+  "generatedAt": "2026-12-08T09:39:19.483Z",
   "generator": "scripts/facts.ts",
   "build": {
     "firstCommit": "2026-12-08T05:35:29+00:00",
-    "commits": 19,
+    "commits": 20,
     "authors": [
       "0xkinno"
     ]
@@ -54,16 +54,16 @@
         "claimedBaseUnits": "49354331",
         "lagSeconds": 90,
         "window": 1,
-        "iStart": "1090767174",
-        "iEnd": "1091918030",
-        "tStart": 1796709549,
-        "tSettle": 1797314439,
+        "iStart": "1090817484",
+        "iEnd": "1091968340",
+        "tStart": 1796722398,
+        "tSettle": 1797327288,
         "edges": [
           1250,
           2500,
           5000
         ],
-        "settleSig": "b12e9fe7595eab6a"
+        "settleSig": "3f04af9a6b34e154"
       },
       {
         "band": 1,
@@ -75,16 +75,16 @@
         "claimedBaseUnits": "49354331",
         "lagSeconds": 90,
         "window": 2,
-        "iStart": "1090767174",
-        "iEnd": "1094219742",
-        "tStart": 1797314439,
-        "tSettle": 1797919329,
+        "iStart": "1090817484",
+        "iEnd": "1094270052",
+        "tStart": 1797327288,
+        "tSettle": 1797932178,
         "edges": [
           1250,
           2500,
           5000
         ],
-        "settleSig": "6ab8e8ccc0db58ee"
+        "settleSig": "ed25b154cc944a78"
       },
       {
         "band": 2,
@@ -96,16 +96,16 @@
         "claimedBaseUnits": "49354331",
         "lagSeconds": 90,
         "window": 3,
-        "iStart": "1090767174",
-        "iEnd": "1097480501",
-        "tStart": 1797919329,
-        "tSettle": 1798524219,
+        "iStart": "1090817484",
+        "iEnd": "1097530811",
+        "tStart": 1797932178,
+        "tSettle": 1798537068,
         "edges": [
           1250,
           2500,
           5000
         ],
-        "settleSig": "367bc892b128c53e"
+        "settleSig": "f5ba523a1914bcd8"
       },
       {
         "band": 3,
@@ -117,16 +117,16 @@
         "claimedBaseUnits": "49354331",
         "lagSeconds": 90,
         "window": 4,
-        "iStart": "1090767174",
-        "iEnd": "1106111922",
-        "tStart": 1798524219,
-        "tSettle": 1799129109,
+        "iStart": "1090817484",
+        "iEnd": "1106162232",
+        "tStart": 1798537068,
+        "tSettle": 1799141958,
         "edges": [
           1250,
           2500,
           5000
         ],
-        "settleSig": "6cdac2eb7a337c85"
+        "settleSig": "ad9536e66da7707b"
       }
     ],
     "refusals": [
@@ -220,8 +220,8 @@
       }
     ],
     "liveBytesSettle": {
-      "iStart": "1096767174",
-      "iEnd": "1096781328",
+      "iStart": "1096817484",
+      "iEnd": "1096831638",
       "realizedBps": 1234,
       "band": 0
     },
@@ -364,5 +364,39 @@
         "claimSig": "46D5a2tBhPkQe6BvCgqjRhSwsDC8ffAFEZcYD54hTxv5syBwU3kzxCCYN2ka8U3kpANRdxJw7BoV2FguJvFtMMQq"
       }
     ]
+  },
+  "mainnetReceipt": {
+    "market": "8QuFjuzJcHouMpDFPdoTTzZaoZ1cUcznCXLrt8yEAX5j",
+    "name": "Demurrage SOL rate >= 12.38%",
+    "thresholdBps": 1238,
+    "openIndex": {
+      "slot": 478941253,
+      "t": 1796722123,
+      "cumulative": "1090816644",
+      "lastUpdate": 1796722117,
+      "index": "1090816667"
+    },
+    "settled": true,
+    "realizedBps": "1250",
+    "band": 1,
+    "side": "yes",
+    "endIndex": {
+      "slot": 478944189,
+      "t": 1796722748,
+      "cumulative": "1090819060",
+      "lastUpdate": 1796722726,
+      "index": "1090819146"
+    },
+    "match": true,
+    "claimedUnits": "27856",
+    "spentLamports": 38369040,
+    "sigs": {
+      "create": "43y9fiJsFMcc3ZVyn3iqFZEDzJMRVZC4ARwhyLJT4mqMiESFREC7CHL9UPp3YW6pnPaAVeFrr761qxxJCpX72gv5",
+      "seed": "KWAjz68PRNywZwnBtkeCMmTari99dnaAEr9hQchjRGADCwNKjUb2iwEdZys643uWC4mhKpRmohX21dcE9VqSvS2",
+      "buy": "2MqdMs6BDuVo6GnTUxYx2o67E9dnGcBhx9Cv4nV8pPrv1es5MefKTWKGBL9w6rHxnHDaNfxocvTpwbefh7u2X35P",
+      "resolve": "2PqbW8uTbbYyJ8sLYjw6HkmhUYfYBehTGn3CDgZWxPusyhLXKCPpGBAhHa69BtuWQvc4zPugBq4bmks1QjhNLamf",
+      "claim": "yn9PUuSQbqy95UM4Tgdje4k9msFUCGV8iMnRFNko6fuEQj86ovXdmpzuybKPe1NeY8uEaivnnSfpfxPn3Qt1XAp"
+    },
+    "label": "mainnet receipt, settled by key, same math"
   }
 }

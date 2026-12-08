@@ -68,12 +68,12 @@ function Bill({ example }: { example: BillRes | null }) {
         <button className="btn btn-primary sm:min-w-[160px]" disabled={!valid} type="submit">Check my bill</button>
       </form>
       {input && !valid ? <p className="mt-2 text-[13px] text-[#C0262D]" role="alert">That is not a valid Solana address.</p> : null}
-      <div className="mt-10 grid gap-6" data-tour="bill">
+      <div className="mt-10 grid gap-6">
         {loading && addr && !data ? <Card lift={false}><Skeleton h={22} w={220} /><div className="mt-5 grid grid-cols-2 gap-6"><Skeleton h={60} /><Skeleton h={60} /><Skeleton h={60} /><Skeleton h={60} /></div></Card> : null}
         {error ? <Notice tone="error" title="Could not read positions">{error}. Check the address and try again.</Notice> : null}
         {shown && shown.count === 0 ? <Notice tone="info" title="No open Jupiter positions for this address">Positions on the SOL, ETH and BTC markets show up here. Paste an address that holds one to see the bill.</Notice> : null}
         {isExample ? <div className="flex flex-wrap items-center gap-3"><span className="pill !bg-mist"><span className="dot dot-ember" />Example: a public Jupiter position. Paste yours.</span><span className="pill mono text-[12px]">owner {short(example!.address)}</span></div> : null}
-        {shown?.positions.map((p) => <PositionCard key={p.position} p={p} />)}
+        {shown?.positions.map((p, i) => i === 0 ? <div key={p.position} data-tour="bill"><PositionCard p={p} /></div> : <PositionCard key={p.position} p={p} />)}
         {!addr && !example ? <Card lift={false}><div className="flex items-start gap-4"><Icon.bill size={28} /><div><div className="display text-[26px]">Nothing to show yet</div><p className="mt-2 max-w-[56ch] text-[15px] opacity-70">Connect a wallet, or paste an address. Any public address works, including a large trader you want to look at.</p></div></div></Card> : null}
       </div>
     </div>

@@ -97,15 +97,15 @@ function Window({ id }: { id: number }) {
     <div className="mx-auto w-[min(1200px,calc(100%-24px))] pt-14">
       <div className="flex flex-wrap items-center gap-3"><Link href="/windows" className="link text-[14px]">Windows</Link><span className="opacity-40">/</span><span className="label">Window {w.id}</span></div>
       <h1 className="display mt-4 text-[clamp(36px,5vw,64px)]">{w.settled ? `Settled at ${pct(w.realizedBps)} a year` : expired ? "Ready to settle" : `Closes in ${dur(left)}`}</h1>
-      <div className="mt-4 flex flex-wrap gap-2.5" data-tour="window"><span className="pill"><span className="dot dot-ember" />{REHEARSAL_LABEL}</span>{isShortWindow(w) ? <span className="pill">{SHORT_WINDOW_LABEL}</span> : null}<span className="pill num">{fmtTime(w.startTs)} to {fmtTime(w.endTs)}</span>{!w.settled ? <span className="pill">Share this cap <CopyChip label="copy link" value={`https://dial.to/?action=solana-action:${encodeURIComponent(`${typeof window !== "undefined" ? window.location.origin : ""}/api/actions/cap?window=${w.id}&leg=${Math.max(0, w.legCount - 1)}&amount=5`)}`} /></span> : null}<a className="pill link" href={ex.addr(w.group)} target="_blank" rel="noreferrer">pm-AMM group {short(w.group)}</a></div>
+      <div className="mt-4 flex flex-wrap gap-2.5"><span className="pill"><span className="dot dot-ember" />{REHEARSAL_LABEL}</span>{isShortWindow(w) ? <span className="pill">{SHORT_WINDOW_LABEL}</span> : null}<span className="pill num">{fmtTime(w.startTs)} to {fmtTime(w.endTs)}</span>{!w.settled ? <span className="pill">Share this cap <CopyChip label="copy link" value={`https://dial.to/?action=solana-action:${encodeURIComponent(`${typeof window !== "undefined" ? window.location.origin : ""}/api/actions/cap?window=${w.id}&leg=${Math.max(0, w.legCount - 1)}&amount=5`)}`} /></span> : null}<a className="pill link" href={ex.addr(w.group)} target="_blank" rel="noreferrer">pm-AMM group {short(w.group)}</a></div>
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[1.15fr_1fr]">
         <div className="grid content-start gap-6">
-          <Card lift={false} solid>
+          <div data-tour="window"><Card lift={false} solid>
             <div className="flex items-center justify-between"><div className="label">Bands · prices sum to one</div>
               {!w.settled && w.ifSettledNow ? <div className="text-[13px]">If it settled now: <b className="num">band {w.ifSettledNow.band}</b> at <span className="num">{pct(w.ifSettledNow.realizedBps)}</span></div> : null}</div>
             <div className="mt-4"><BandBars w={w} highlight={!w.settled ? w.ifSettledNow?.band ?? null : null} /></div>
-          </Card>
+          </Card></div>
           <RuleCard w={w} />
           <Recompute w={w} />
         </div>

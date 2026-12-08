@@ -72,7 +72,7 @@ async function settle() {
   const band = realized === null ? -1 : bandOf(realized, r.edges);
   const side = band >= 1 ? "yes" : "no";
   state.settlement = { realizedBps: realized?.toString(), band, side, endIndex: { slot: end.slot, t: Number(end.t), cumulative: end.cumulative.toString(), lastUpdate: Number(end.lastUpdate), index: end.index.toString() } };
-  state.sigs.resolve = await pmc.send.resolveMarket(market, side === "yes" ? ({ yes: {} } as any) : ({ no: {} } as any));
+  state.sigs.resolve = await pmc.send.resolveMarket(market, side as "yes" | "no");
   const bal = () => c.getTokenAccountBalance(ata(USDC, me)).then((b) => BigInt(b.value.amount)).catch(() => 0n);
   const g = await bal();
   try { state.sigs.claim = await send(c, [await pmc.ix.claimWinnings({ signer: me, market })], [w], 600_000); } catch (e: any) { state.sigs.claim = `no claim: ${String(e.message).split("\n")[0]}`; }

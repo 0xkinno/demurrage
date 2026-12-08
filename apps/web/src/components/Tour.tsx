@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { usePathname, useRouter } from "next/navigation";
 import type { Snap } from "./WindowBits";
 
@@ -63,7 +64,7 @@ export function Tour() {
   return (
     <>
       {!render ? <button type="button" onClick={stop} className="btn btn-ghost btn-sm" aria-label="End the tour">End tour</button> : null}
-      <div className="pointer-events-none fixed inset-0 z-[90]" aria-hidden={false}>
+      {createPortal(<div className="pointer-events-none fixed inset-0 z-[90]">
         {rect ? <div className="absolute rounded-2xl transition-all duration-500" style={{ left: rect.x, top: rect.y, width: rect.w, height: rect.h, boxShadow: "0 0 0 9999px rgba(11,7,32,.74)", outline: "2px solid #FF6A1F", outlineOffset: 2 }} /> : <div className="absolute inset-0 bg-[rgba(11,7,32,.6)]" />}
         <div role="dialog" aria-label={step.title} className="pointer-events-auto absolute w-[min(380px,calc(100vw-32px))] rounded-2xl border border-[#16121F]/15 bg-[#F2F0EB] p-5 shadow-2xl" style={capStyle}>
           <div className="label">{step.title}</div>
@@ -73,7 +74,7 @@ export function Tour() {
             <div className="flex gap-2"><button className="btn btn-ghost btn-sm" disabled={i === 0} onClick={() => setI(i - 1)}>Back</button>{i < STEPS.length - 1 ? <button className="btn btn-primary btn-sm" onClick={() => setI(i + 1)}>Next</button> : <button className="btn btn-primary btn-sm" onClick={stop}>Done</button>}</div>
           </div> : null}
         </div>
-      </div>
+      </div>, document.body)}
     </>
   );
 }
