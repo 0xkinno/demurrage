@@ -52,7 +52,14 @@ function ActorInner({ children, openPicker }: { children: ReactNode; openPicker:
       signTransaction: async (tx) => { tx.partialSign(burner); return tx; },
       disconnect: () => { localStorage.setItem(BURNER_KEY + ":active", "0"); setBurner(null); },
       testWalletSecret: bs58.encode(burner.secretKey), useTestWallet,
-      faucet: async () => { await fetch("/api/sponsor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet: burner.publicKey.toBase58() }) }).catch(() => null); const r = await fetch(FAUCET, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet: burner.publicKey.toBase58(), role: "player" }) }); const j = await r.json(); if (!r.ok) throw new Error(j.error ?? `faucet ${r.status}`); return `${j.amount} mUSDC${j.sol ? ` and ${j.sol} SOL` : ""}`; },
+      faucet: async () => {
+        const w = burner.publicKey.toBase58();
+        const sp = await fetch("/api/sponsor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet: w }) }).then((r) => r.json()).catch(() => null) as { ok?: boolean; musdc?: number } | null;
+        try {
+          const r = await fetch(FAUCET, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet: w, role: "player" }) }); const j = await r.json(); if (!r.ok) throw new Error(j.error ?? `faucet ${r.status}`);
+          return `${j.amount} mUSDC${j.sol ? ` and ${j.sol} SOL` : ""}`;
+        } catch (e) { if (sp?.ok) return sp.musdc ? `${sp.musdc} mUSDC and test SOL` : "test wallet already funded"; throw e; }
+      },
     };
     return {
       publicKey: w.publicKey, kind: w.publicKey ? "wallet" : null, connecting: w.connecting, openPicker,
