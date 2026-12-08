@@ -33,7 +33,7 @@ function useBalances(pk: PublicKey | null, active: boolean) {
         if (live) setB({ sol: lam / 1e9, usdc: Number(tok?.value.uiAmount ?? 0) });
       } catch {}
     };
-    run(); const t = setInterval(run, 15000); return () => { live = false; clearInterval(t); };
+    run(); const t = setInterval(run, 4000); return () => { live = false; clearInterval(t); };
   }, [pk, active]);
   return b;
 }
