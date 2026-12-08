@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-08T09:39:19.483Z",
+  "generatedAt": "2026-12-08T10:02:00.265Z",
   "generator": "scripts/facts.ts",
   "build": {
     "firstCommit": "2026-12-08T05:35:29+00:00",
-    "commits": 20,
+    "commits": 23,
     "authors": [
       "0xkinno"
     ]
@@ -294,12 +294,12 @@
   "traction": {
     "since": "2026-12-08",
     "sinceUnix": 1796712468,
-    "markets": 40,
-    "trades": 21,
-    "volumeUsdc": 64.3,
-    "feesUsdc": 1.286,
-    "deposits": 36,
-    "depositedUsdc": 1520,
+    "markets": 48,
+    "trades": 25,
+    "volumeUsdc": 72.3,
+    "feesUsdc": 1.446,
+    "deposits": 44,
+    "depositedUsdc": 1840,
     "claims": 3,
     "wallets": 3,
     "nonTeamWallets": 0,
@@ -308,7 +308,7 @@
   },
   "devnet": {
     "deployed": true,
-    "windows": 10,
+    "windows": 12,
     "settlements_total": 8,
     "settlements_recomputed_match": 8,
     "resolver_keys": 0,
@@ -316,7 +316,7 @@
     "settleSigners": []
   },
   "paidReceipt": {
-    "windows": 3,
+    "windows": 5,
     "settled": 3,
     "paidAboveBand0": 2,
     "totalClaimedMusdc": 14.225815,

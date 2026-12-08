@@ -21,7 +21,7 @@
 - [x] README, EVIDENCE, PROOF, PROGRESS, MILESTONES, SDK_SURFACE, RISK
 - [ ] Video recorded and uploaded (human)
 - [x] SUBMISSION_SOLANA.md, THREAD.md
-- [ ] Red team pass on the deployed URL
+- [x] Red team pass on the deployed URL
 
 ## P2
 - [x] Address lookup table for multi-leg buys
@@ -31,11 +31,11 @@
 - [ ] Freeze: tag the submitted commit, never redeploy over the submitted URL
 
 ## Audit fixes before the video
-- [ ] 1. A cap pays on real data: tight short windows, a band above the ceiling wins, claim pays, receipt recorded
-- [ ] 2. No empty judge door: server-rendered rows on /receipts, /windows, /judge, /app; checked with JS on and off at 390, 820, 1440
-- [ ] 3. Traction counter on /proof and in the README; Try it free button; TESTERS.md
-- [ ] 4. README completion: links table, The moment, What is true / Source, Explore in 2 minutes, truth table, Findings, fewer badges
+- [x] 1. A cap pays on real data: tight short windows, a band above the ceiling wins, claim pays, receipt recorded
+- [x] 2. No empty judge door: server-rendered rows on /receipts, /windows, /judge, /app; checked with JS on and off at 390, 820, 1440
+- [x] 3. Traction counter on /proof and in the README; Try it free button; TESTERS.md
+- [x] 4. README completion: links table, The moment, What is true / Source, Explore in 2 minutes, truth table, Findings, fewer badges
 - [x] 5. Repo hygiene: TASK.md at the repo root, reference/ ignored and untracked
-- [ ] 6. Guided tour for the video, recorded to docs/video/tour.webm
-- [ ] 7. Mainnet receipt: one plain pm-AMM market on a Jupiter borrow rate, settled by key with the same math
-- [ ] 8. Re-run everything, red team pass with five roles, update SUBMISSION_SOLANA.md
+- [x] 6. Guided tour for the video, recorded to docs/video/tour.webm
+- [x] 7. Mainnet receipt: one plain pm-AMM market on a Jupiter borrow rate, settled by key with the same math
+- [x] 8. Re-run everything, red team pass with five roles, update SUBMISSION_SOLANA.md

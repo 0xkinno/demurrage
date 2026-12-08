@@ -19,3 +19,5 @@ When the window closes, press **Settle** with any wallet, yours included. The pm
 ## Tell us what broke
 
 Send a screenshot and the address of the page. If a number looks wrong, that is the most useful thing you can send.
+
+Note on the free button: a throwaway devnet wallet pays the fees and gives each test wallet 0.02 SOL and 50 test mUSDC when the PREDICT faucet is unreachable. It is a devnet rehearsal only and holds no real funds.
