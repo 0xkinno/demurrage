@@ -14,9 +14,8 @@ if (facts.fork?.txBytes?.settle) lines.push(`- Settle transaction: ${facts.fork.
 lines.push(`- Program size: ${facts.program.bytesSbfV3} bytes (SBF v3). Rent exempt minimum: ${(facts.program.rentExemptLamportsApprox / 1e9).toFixed(3)} SOL. A four-band window costs ${(facts.program.rentPerFourBandWindowLamports / 1e9).toFixed(3)} SOL.`);
 if (facts.indexRecorder) lines.push(`- Jupiter index recorder: ${facts.indexRecorder.readings} readings, ${facts.indexRecorder.updatesObserved} distinct updates, gaps ${facts.indexRecorder.gapSeconds.min} to ${facts.indexRecorder.gapSeconds.max} seconds (median ${facts.indexRecorder.gapSeconds.median}).`);
 const d = facts.devnet;
-if (d?.deployed) {
-  lines.push(`- Devnet program ${d.programId}, ${d.programBytes ?? facts.program.bytesSbfV3} bytes on chain.`);
-  if (d.settledWindows != null) lines.push(`- Devnet windows settled: ${d.settledWindows}. Rehearsal: index copied from mainnet.`);
+if (d?.deployed === true) {
+  lines.push(`- Devnet program ${facts.program.id}: ${d.windows} windows opened, ${d.settlements_total} settled, ${d.settlements_recomputed_match} of ${d.settlements_total} recomputed from raw index bytes and matching. Non-PDA resolver authorities: ${d.resolver_keys}. Rehearsal: index copied from mainnet.`);
 }
 lines.push(`- Commits: ${facts.build.commits}, authors: ${facts.build.authors.join(", ")}.`);
 const block = `<!-- facts:start -->\n${lines.join("\n")}\n<!-- facts:end -->`;

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-08T06:37:19.491Z",
+  "generatedAt": "2026-12-08T07:01:58.165Z",
   "generator": "scripts/facts.ts",
   "build": {
     "firstCommit": "2026-12-08T05:35:29+00:00",
-    "commits": 8,
+    "commits": 10,
     "authors": [
       "0xkinno"
     ]
@@ -292,6 +292,12 @@
     }
   },
   "devnet": {
-    "deployed": false
+    "deployed": true,
+    "windows": 4,
+    "settlements_total": 4,
+    "settlements_recomputed_match": 4,
+    "resolver_keys": 0,
+    "authorityPda": "BkeGzeXWy9oCntUowVRib4DgduS27snS5gTspAHQVkWj",
+    "settleSigners": []
   }
 }

@@ -42,9 +42,9 @@ async function open() {
   sigs.deposits = [];
   for (const market of w.legs) sigs.deposits.push(await send(c, [ataIx(lp.publicKey, DEVNET_MUSDC, lp.publicKey), await pmc.ix.depositLiquidity({ signer: lp.publicKey, market, amount: 50_000_000n })], [lp], 1_400_000));
   sigs.buys = [];
-  for (const i of [2, 3]) {
+  for (const i of (process.env.BUY_LEGS ?? "2,3").split(",").map(Number)) {
     const market = w.legs[i];
-    const swap = await pmc.ix.swap({ signer: trader.publicKey, market, direction: "usdcToYes", amountIn: 10_000_000n, minOutput: 1n, creatorAuthority: authority });
+    const swap = await pmc.ix.swap({ signer: trader.publicKey, market, direction: "usdcToYes", amountIn: BigInt(process.env.BUY_AMT ?? "10000000"), minOutput: 1n, creatorAuthority: authority });
     sigs.buys.push(await send(c, [ataIx(trader.publicKey, pm.yesMint(market), trader.publicKey), ataIx(trader.publicKey, pm.noMint(market), trader.publicKey), swap], [trader], 1_400_000));
   }
   state.windows.push({ id, groupId: groupId.toString(), endTs: Number(w.endTs), legs: w.legs.map((k) => k.toBase58()), sigs, label: "Rehearsal on devnet: index copied from mainnet." });
@@ -75,9 +75,9 @@ async function buy(id: number) {
   const w = decodeWindow(Buffer.from((await c.getAccountInfo(dem.pdas.window(id)))!.data));
   const sigs: Record<string, any> = { note: "resumed after a compute budget retry" };
   sigs.buys = [];
-  for (const i of [2, 3]) {
+  for (const i of (process.env.BUY_LEGS ?? "2,3").split(",").map(Number)) {
     const market = w.legs[i];
-    const swap = await pmc.ix.swap({ signer: trader.publicKey, market, direction: "usdcToYes", amountIn: 10_000_000n, minOutput: 1n, creatorAuthority: authority });
+    const swap = await pmc.ix.swap({ signer: trader.publicKey, market, direction: "usdcToYes", amountIn: BigInt(process.env.BUY_AMT ?? "10000000"), minOutput: 1n, creatorAuthority: authority });
     sigs.buys.push(await send(c, [ataIx(trader.publicKey, pm.yesMint(market), trader.publicKey), ataIx(trader.publicKey, pm.noMint(market), trader.publicKey), swap], [trader], 1_400_000));
   }
   state.windows.push({ id, groupId: w.groupId.toString(), endTs: Number(w.endTs), legs: w.legs.map((k) => k.toBase58()), sigs, label: "Rehearsal on devnet: index copied from mainnet." });

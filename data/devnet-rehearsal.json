@@ -15,9 +15,79 @@
         "buys": [
           "3fffx8BuZsXnXn8DrHET8xau3v2UNHHZkNNk6gUpy8xXhdJ5FfLvFLtYKtkSCoqroh6zEgWZZTTzpdQmu4fJsPxP",
           "3AFR2GxWg5sEnidYZaLE2b17rSQxsKMTgJU7aUdht2ErYKsq389DfurhrKQ3p1JjDwfC2m6eWZU2nnF7QeQCJa51"
+        ],
+        "mirrorEnd": "4ukkevYcPeztQGaXFakQnWP6fUEjoi6A5kcDZQPvpuE8nwTBpiBFNxJjX1dqipTkDeqhHESPpVuCBz9pSWDMiF69",
+        "settle": "3NwMhKp8srSb55cRuCtLGbpUdotupiP9s2V4x62KTcQdCvMmaact5RuTMAq4LtgJs6gobWQx8PADmhG788Lu9Vit",
+        "cascade": [
+          "63e2cxV15HMBVkbGPupwfrssLi4cJa5GrJJT8LJGHf82qsegxUqGYhT8GB2eT1D6ja1bd7TtCc7SwFc1tMvoeusR",
+          "3YHBma1dCQs2xzFEHj5ZW8fpD2Pa7prG3UTqHopo45yqmm8FtAiqnnox2eAoFAq68et2TYqXpRnvmgT91NKreCcz",
+          "4q8RUiF348bwv6k3dU4NrBEbyedtYi7QfMXhdaH8tsC1K6DvkB3TrCNSi1LDJwoK5P4wTcbLKSFBAdato6hWUca",
+          "WxAKEku3yGnHY6f2nSCmCyigzQnyC5QapdQYhqdKpYHYbyFJ7X4GkNnqi7dJSRsD3RF9tMAJGrwTY1o5wesA2HM"
+        ],
+        "claim": "no claim: Simulation failed. "
+      },
+      "label": "Rehearsal on devnet: index copied from mainnet.",
+      "settled": {
+        "realizedBps": "1233",
+        "winningLeg": 0,
+        "iStart": "1090778797",
+        "iEnd": "1090780233"
+      },
+      "claimedBaseUnits": "0"
+    },
+    {
+      "id": 2,
+      "groupId": "1796712890303",
+      "endTs": 1796713250,
+      "legs": [
+        "GSoBD48fchDEBScGz97kiyyqmoMdqE1VhUpcSewVvaoc",
+        "DEX2fRnM4cQdbgxeaYBBGrGRogtYE4zuYEw8i96bQtJA",
+        "86nghmEYandHkpHxJiJ3AkdFu4Ldx73TMHmBNTxjkWEZ",
+        "3DPhopLRCXoqj5WcDc8e1TumP9tnq3PnxJD6NKxfp6H6"
+      ],
+      "sigs": {
+        "note": "resumed after a compute budget retry",
+        "buys": [
+          "4pibhrrEKE4pb88KtfKUN25zbM5ZvUDHSbSEqJMtADYAeTmsgGv1YnJ494Q3tVvUn6YuugFzrxeR9uX9hxYcqdvj",
+          "5d39h1j1HXf9doQmwQey7mMTBzjM2jyU8X8T8AzKDzi7qe9r3SFjyHLYJvfxkxN9se8dQHWXEPkS4ssjsbSQjtbG"
         ]
       },
       "label": "Rehearsal on devnet: index copied from mainnet."
+    },
+    {
+      "id": 2,
+      "groupId": "1796712890303",
+      "endTs": 1796713250,
+      "legs": [
+        "GSoBD48fchDEBScGz97kiyyqmoMdqE1VhUpcSewVvaoc",
+        "DEX2fRnM4cQdbgxeaYBBGrGRogtYE4zuYEw8i96bQtJA",
+        "86nghmEYandHkpHxJiJ3AkdFu4Ldx73TMHmBNTxjkWEZ",
+        "3DPhopLRCXoqj5WcDc8e1TumP9tnq3PnxJD6NKxfp6H6"
+      ],
+      "sigs": {
+        "note": "resumed after a compute budget retry",
+        "buys": [
+          "3FgxWQMH6hK83tviW1NwzNdznNbF7oeKSZEsWFpXWDLhzmLxzmTvoSMn9HjrWmmwYe7VeUKT3JRyfdudTHZwtcbK",
+          "5DaPVC5P8vXeAZSimJUE7AeaEXH6VYxkwBAXc5aoHP7mw37q1XKFL6iJbgFpmLu4UU5uqB6EkoWpDRnRFpDJeHWd"
+        ],
+        "mirrorEnd": "3qUqjR6dDjQxaDd2bkPxEiMwFFtVru9ftvA9WYoXgArPF92AGi3zNyP2AfPnSj18Uh6ubXp8YwQRff2hKk7zZ15J",
+        "settle": "519CM9asrCrBvdocYP11sXHzWQWAtYbWop5n2MUjgnj7ywJKZbhAB1waB3SU3ydi1HwvRT78ohA79Zz4Fruze9kC",
+        "cascade": [
+          "AsuvQA1sX2cvAvD8xFS4URj22knWQY1fbjzX3vH2FcnQoLve3DThX38Rhbo5f1csnVbnVf3LKMBCmELeKeXvuVW",
+          "4RAFtWD6pFk5Ha82jarYpS4xVhbyzXmUbr3NhVomzGoAmNxscMkjm9uqGCfcFrNvrHbHnpK6b7yqaDwghd7mw6LL",
+          "PRYiworqtobkMfXEBHXdCxjyKghFMZC2KgdDkftjh9mEX2cQe2ppRso3SP6mu1134kGMZvwknBeeL39AVFHAX62",
+          "45QV76PEWsrJJ5eroMVHfSnPGbog5ha52RcczqgextRJGVDZgx23ysEHEkft5ksHGhLkLtgTri9xWcCHDtBB68Cn"
+        ],
+        "claim": "3JDH5NCteG8QHcwYWiexvxBzta3dzmtjHgX95pdtQRJcUGvn7jE5BzQLt6zgpk2MUVZivrEcX54W8FcjR1x5Lx8e"
+      },
+      "label": "Rehearsal on devnet: index copied from mainnet.",
+      "settled": {
+        "realizedBps": "1243",
+        "winningLeg": 0,
+        "iStart": "1090780308",
+        "iEnd": "1090781755"
+      },
+      "claimedBaseUnits": "43650627"
     }
   ]
 }

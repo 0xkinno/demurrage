@@ -16,5 +16,6 @@ Generated numbers (`scripts/render-docs.ts`):
 - Settle transaction: 424 bytes, 31251 compute units.
 - Program size: 253336 bytes (SBF v3). Rent exempt minimum: 1.766 SOL. A four-band window costs 0.166 SOL.
 - Jupiter index recorder: 118 readings, 85 distinct updates, gaps 2 to 78 seconds (median 27).
-- Commits: 8, authors: 0xkinno.
+- Devnet program Ava95K86GA1W7MgLYApB78TrsGQSXbhEd1XKs39hu5VC: 4 windows opened, 4 settled, 4 of 4 recomputed from raw index bytes and matching. Non-PDA resolver authorities: 0. Rehearsal: index copied from mainnet.
+- Commits: 10, authors: 0xkinno.
 <!-- facts:end -->
