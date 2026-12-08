@@ -1,0 +1,12 @@
+{
+  "note": "Public keys of wallets operated by the team (deployer, recorder, crank, test traders, liquidity provider, outsider settler, mainnet receipt wallet). Used only to exclude them from the traction count.",
+  "wallets": {
+    "deployer": "7ygHAfKgejgGeDGkpRh8q5SHwTdyEq4BHprUMS74stzj",
+    "recorder": "F5JPe3GHGPPQ9yYwoFHzMhntdmtM1kZX7cooTXJMxSVp",
+    "crank": "HY6LFkWZ1oGNDmUvRB2JDPYkSGktNmmPhduavH5A1jjN",
+    "trader": "Bfbs52tfaZBorFVpjgYrtBo4QK8mVNLVQt93gQiFdDY4",
+    "lp": "5bbVCnSmYAicnr47cxtEcWdx3rzU8wYxHBQibvQy7JUq",
+    "outsider": "AQ7jmU1FRccWAEtznN172smFq5dd2Fap8gYm7QL585xa",
+    "mainnet": "HgjKjXRXoeaSNkRN8NWtmjp757J8QzHmG5egoCrXjny1"
+  }
+}

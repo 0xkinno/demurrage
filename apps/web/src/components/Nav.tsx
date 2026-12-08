@@ -8,6 +8,7 @@ import { getAssociatedTokenAddressSync } from "@solana/spl-token";
 import { DEVNET_MUSDC } from "@demurrage/client";
 import { PickerCtx, rpcConnection, useActor, useNetwork } from "@/lib/actor";
 import { Icon, short } from "./ui";
+import { Tour } from "./Tour";
 
 const LINKS = [["/#how", "How it works"], ["/windows", "Windows"], ["/receipts", "Receipts"], ["/judge", "Judge"]] as const;
 
@@ -94,6 +95,7 @@ export function Nav() {
               <button className={`rounded-full px-2 py-0.5 ${cluster === "mainnet" ? "bg-ink text-paper" : ""}`} onClick={() => setCluster("mainnet")} aria-pressed={cluster === "mainnet"}>Mainnet</button>
               <button className={`rounded-full px-2 py-0.5 ${cluster === "devnet" ? "bg-ink text-paper" : ""}`} onClick={() => setCluster("devnet")} aria-pressed={cluster === "devnet"}><span className="sm:hidden">Devnet</span><span className="hidden sm:inline">Devnet rehearsal</span></button>
             </div>
+            <div className="hidden sm:block"><Tour /></div>
             <WalletCapsule />
           </div>
         </nav>

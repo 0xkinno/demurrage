@@ -17,6 +17,9 @@ const d = facts.devnet;
 if (d?.deployed === true) {
   lines.push(`- Devnet program ${facts.program.id}: ${d.windows} windows opened, ${d.settlements_total} settled, ${d.settlements_recomputed_match} of ${d.settlements_total} recomputed from raw index bytes and matching. Non-PDA resolver authorities: ${d.resolver_keys}. Rehearsal: index copied from mainnet.`);
 }
+if (facts.traction && !facts.traction.error) lines.push(`- Chain activity on our markets since ${facts.traction.since}: ${facts.traction.trades} trades, ${facts.traction.volumeUsdc} mUSDC of volume, ${facts.traction.feesUsdc} mUSDC of swap fees, ${facts.traction.depositedUsdc} mUSDC of liquidity written, ${facts.traction.claims} claims. Wallets other than ours: ${facts.traction.nonTeamWallets}.`);
+if (facts.paidReceipt) lines.push(`- A cap that paid: ${facts.paidReceipt.paidAboveBand0} of ${facts.paidReceipt.settled} short rehearsal windows settled in a band above 0 and paid the trader, ${facts.paidReceipt.totalClaimedMusdc} mUSDC claimed in total, every window settled by an outsider key.`);
+if (facts.mainnetReceipt?.settled) lines.push(`- Mainnet receipt: one pm-AMM market on the SOL borrow rate, settled by key with the same math at ${facts.mainnetReceipt.realizedBps} bps (band ${facts.mainnetReceipt.band}), recompute ${facts.mainnetReceipt.match ? "MATCH" : "MISMATCH"}. Market ${facts.mainnetReceipt.market}.`);
 try {
   const alt = JSON.parse(readFileSync("data/alt-results.json", "utf8"));
   lines.push(`- Lookup table: ${alt.bands} band buys in one transaction, ${alt.v0Bytes} bytes with the table against ${alt.legacyBytes} bytes without, ${alt.computeUnits} compute units.`);

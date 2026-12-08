@@ -32,15 +32,15 @@ export function Stat({ label, value, sub, accent = false }: { label: string; val
   );
 }
 
-export function useFetch<T>(url: string | null, every = 0) {
-  const [data, setData] = useState<T | null>(null); const [error, setError] = useState<string | null>(null); const [loading, setLoading] = useState(!!url);
-  const ref = useRef(0);
+export function useFetch<T>(url: string | null, every = 0, initial: T | null = null) {
+  const [data, setData] = useState<T | null>(initial); const [error, setError] = useState<string | null>(null); const [loading, setLoading] = useState(!!url && !initial);
+  const ref = useRef(0); const first = useRef(true);
   const load = useCallback(async () => {
     if (!url) return; const id = ++ref.current;
     try { const r = await fetch(url, { cache: "no-store" }); const j = await r.json(); if (id !== ref.current) return; if (!r.ok || j.ok === false) throw new Error(j.error ?? `HTTP ${r.status}`); setData(j); setError(null); }
     catch (e) { if (id === ref.current) setError((e as Error).message); } finally { if (id === ref.current) setLoading(false); }
   }, [url]);
-  useEffect(() => { setLoading(!!url); load(); if (!every) return; const t = setInterval(load, every); return () => clearInterval(t); }, [load, every, url]);
+  useEffect(() => { if (!(first.current && initial)) setLoading(!!url); first.current = false; load(); if (!every) return; const t = setInterval(load, every); return () => clearInterval(t); }, [load, every, url]);
   return { data, error, loading, reload: load };
 }
 
@@ -76,3 +76,10 @@ export const Icon = {
   hourglass: (p: { size?: number }) => <svg width={p.size ?? 24} height={p.size ?? 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9" /></svg>,
   recompute: (p: { size?: number }) => <svg width={p.size ?? 24} height={p.size ?? 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5" /><path d="M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5" /></svg>,
 };
+
+/** Query string read after mount, so pages stay statically rendered and their HTML carries real data. */
+export function useQuery() {
+  const [q, setQ] = useState<URLSearchParams>(() => new URLSearchParams());
+  useEffect(() => { setQ(new URLSearchParams(window.location.search)); }, []);
+  return q;
+}

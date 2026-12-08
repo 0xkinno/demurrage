@@ -1,0 +1,30 @@
+{
+  "sigs": {
+    "create": "43y9fiJsFMcc3ZVyn3iqFZEDzJMRVZC4ARwhyLJT4mqMiESFREC7CHL9UPp3YW6pnPaAVeFrr761qxxJCpX72gv5",
+    "seed": "KWAjz68PRNywZwnBtkeCMmTari99dnaAEr9hQchjRGADCwNKjUb2iwEdZys643uWC4mhKpRmohX21dcE9VqSvS2",
+    "buy": "2MqdMs6BDuVo6GnTUxYx2o67E9dnGcBhx9Cv4nV8pPrv1es5MefKTWKGBL9w6rHxnHDaNfxocvTpwbefh7u2X35P"
+  },
+  "receipt": {
+    "label": "mainnet receipt, settled by key, same math",
+    "cluster": "mainnet-beta",
+    "market": "8QuFjuzJcHouMpDFPdoTTzZaoZ1cUcznCXLrt8yEAX5j",
+    "name": "Demurrage SOL rate >= 12.38%",
+    "wallet": "HgjKjXRXoeaSNkRN8NWtmjp757J8QzHmG5egoCrXjny1",
+    "collateral": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "thresholdBps": 1238,
+    "edges": [
+      1238
+    ],
+    "openIndex": {
+      "slot": 478941253,
+      "t": 1796722123,
+      "cumulative": "1090816644",
+      "lastUpdate": 1796722117,
+      "index": "1090816667"
+    },
+    "durationSecs": 600,
+    "buyUnits": "15000",
+    "seedUnits": "80000"
+  },
+  "spentLamports": 38369040
+}

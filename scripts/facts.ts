@@ -9,6 +9,7 @@ import { resolve } from "node:path";
 import { Connection, PublicKey } from "@solana/web3.js";
 import { bandOf, realizedBps } from "@demurrage/core";
 import { DemurrageClient, decodeConfig, decodeWindow, decodePmGroup } from "@demurrage/client";
+import { traction } from "./traction.js";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const rd = <T>(p: string): T | null => (existsSync(resolve(ROOT, p)) ? JSON.parse(readFileSync(resolve(ROOT, p), "utf8")) : null);
@@ -69,9 +70,23 @@ try {
         if (r !== null && r === w.realizedBps && bandOf(r, w.edges) === w.winningLeg && grp?.resolved && grp.winningLeg === w.winningLeg) match++;
       }
     }
+    try { facts.traction = await traction(c, new PublicKey(programId)); } catch (e) { facts.traction = { error: String((e as Error).message) }; }
     facts.devnet = { deployed: true, windows: n, settlements_total: settled, settlements_recomputed_match: match, resolver_keys: nonPdaAuthorities.size, authorityPda: dem.pdas.authority().toBase58(), settleSigners: [...signersOfSettle] };
   }
 } catch (e) { facts.devnet = { deployed: "unknown", error: String((e as Error).message) }; }
+
+
+// ---- the cap that paid: short rehearsal windows from data/devnet-rehearsal.json
+const reh = rd<{ windows: any[] }>("data/devnet-rehearsal.json");
+const tight = (reh?.windows ?? []).filter((w) => w.tight && w.settled);
+if (tight.length) {
+  const rows = tight.map((w) => ({ id: w.id, custody: w.custody, edges: w.edges, realizedBps: Number(w.settled.realizedBps), winningLeg: w.settled.winningLeg, claimedMusdc: Number(w.claimedBaseUnits ?? 0) / 1e6, settleSig: w.sigs.settle as string, claimSig: String(w.sigs.claim ?? "") }));
+  facts.paidReceipt = { windows: (reh?.windows ?? []).filter((w) => w.tight).length, settled: rows.length, paidAboveBand0: rows.filter((r) => r.winningLeg >= 1 && r.claimedMusdc > 0).length, totalClaimedMusdc: Number(rows.reduce((a, r) => a + r.claimedMusdc, 0).toFixed(6)), rows };
+}
+
+// ---- mainnet receipt
+const mr = rd<any>("data/mainnet-receipt.json");
+if (mr?.receipt) facts.mainnetReceipt = { market: mr.receipt.market, name: mr.receipt.name, thresholdBps: mr.receipt.thresholdBps, openIndex: mr.receipt.openIndex, settled: !!mr.settlement, realizedBps: mr.settlement?.realizedBps ?? null, band: mr.settlement?.band ?? null, side: mr.settlement?.side ?? null, endIndex: mr.settlement?.endIndex ?? null, match: mr.recompute?.match ?? null, claimedUnits: mr.claimedUnits ?? null, spentLamports: mr.spentLamports ?? null, sigs: mr.sigs ?? {}, label: mr.receipt.label };
 
 mkdirSync(resolve(ROOT, "docs"), { recursive: true });
 writeFileSync(resolve(ROOT, "docs/FACTS.json"), JSON.stringify(facts, null, 2) + "\n");

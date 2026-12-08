@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { TryFree } from "@/components/TryFree";
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { Harbour } from "@/components/Harbour";
@@ -98,7 +99,7 @@ export default function Home() {
               </motion.h1>
               <motion.div initial="hidden" animate="show" variants={fadeUp} transition={{ duration: 0.8, delay: 0.18 }}>
                 <p className="max-w-[46ch] text-[16.5px] leading-relaxed text-paper/80">Every hour you hold a perp on Jupiter you pay a borrow fee nobody can predict, and it comes out of your collateral. Demurrage caps it. The market that pays you settles itself from the exact Jupiter number that charged you.</p>
-                <div className="mt-6 flex flex-wrap gap-3"><Link href="/app" className="btn btn-ember">Check my bill</Link><Link href="/judge" className="btn !border-paper/30 !text-paper hover:!bg-paper/10">Watch a window settle</Link></div>
+                <div className="mt-6 flex flex-wrap gap-3"><Link href="/app" className="btn btn-ember">Check my bill</Link><TryFree className="btn !border-paper/30 !text-paper hover:!bg-paper/10" /><Link href="/judge" className="btn !border-paper/30 !text-paper hover:!bg-paper/10">Watch a window settle</Link></div>
               </motion.div>
             </div>
           </div>

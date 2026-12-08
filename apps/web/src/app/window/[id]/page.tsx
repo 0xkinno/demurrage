@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { Suspense, use, useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, use, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { PublicKey } from "@solana/web3.js";
 import { bandLabel, bandsFromEdges, planCap, quoteBuy } from "@demurrage/core";
@@ -9,7 +9,7 @@ import { BandBars, RuleCard, Recompute, type Snap } from "@/components/WindowBit
 import { sendIxs, useActor, useNetwork } from "@/lib/actor";
 import { dem } from "@/lib/chain";
 import { ataSetup, buyIx, claimIx, depositIx, holdings, musdcBalance } from "@/lib/pmtx";
-import { EXPLORER, REHEARSAL_LABEL } from "@/lib/env";
+import { EXPLORER, REHEARSAL_LABEL, SHORT_WINDOW_LABEL, isShortWindow } from "@/lib/env";
 
 function costForTokens(pricing: NonNullable<Snap["windows"][number]["legs"][number]["pricing"]>, now: number, targetTokens: number) {
   let lo = 0, hi = 5e9; // raw base units of mUSDC
@@ -52,6 +52,18 @@ function Window({ id }: { id: number }) {
     try { const s = await fn(); if (s) setSigs((x) => [...x, { label, sig: s }]); await reload(); await refresh(); } catch (e) { setErr((e as Error).message); } finally { setBusy(null); }
   };
 
+  const buyRef = useRef<(() => Promise<void>) | null>(null);
+  // "Try it free": burner wallet, faucet and one buy above the first edge, started by ?try=1
+  const tryMode = q.get("try") === "1"; const tried = useRef(false); const seeded = useRef(false);
+  useEffect(() => { if (tryMode && w && !seeded.current) { seeded.current = true; setCeiling(String(Math.max(1, w.edges[0] / 100))); setSize(q.get("size") ?? "300"); } }, [tryMode, w, q]);
+  useEffect(() => {
+    if (!tryMode || tried.current || !w || w.settled || w.endTs - now <= 0 || !plan || !plan.length || !seeded.current) return;
+    if (!actor.publicKey) { actor.useTestWallet(); return; }
+    if (bal === null) return;
+    tried.current = true;
+    (async () => { try { if (bal < 20) await run("Faucet", () => actor.faucet()); await buyRef.current?.(); } catch (e) { setErr((e as Error).message); } })();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tryMode, w, plan, actor.publicKey, bal, now]);
   if (cluster === "mainnet") return <div className="mx-auto w-[min(900px,calc(100%-24px))] pt-14"><Notice tone="warn" title="Mainnet is read-only in this build">Switch to Devnet rehearsal to use window {id}.</Notice></div>;
   if (loading) return <div className="mx-auto w-[min(1200px,calc(100%-24px))] pt-14"><Card lift={false}><Skeleton h={260} /></Card></div>;
   if (error || !w) return <div className="mx-auto w-[min(900px,calc(100%-24px))] pt-14"><Notice tone="error" title={error ? "Could not read the window" : `Window ${id} does not exist`}>{error ?? "Check the link, or open the windows list."} <Link className="link" href="/windows">Back to windows</Link></Notice></div>;
@@ -71,6 +83,7 @@ function Window({ id }: { id: number }) {
     }
     return undefined;
   });
+  buyRef.current = buy as unknown as () => Promise<void>;
   const settle = () => run("Settled", () => sendIxs(actor, [dem.settle({ settler: actor.publicKey!, windowId: w.id, groupId: BigInt(w.groupId), indexAccount: new PublicKey(w.indexAccount) })]));
   const cascade = () => run("Cascaded", () => sendIxs(actor, unresolvedLegs.map((l) => dem.cascade({ windowId: w.id, groupId: BigInt(w.groupId), legIndex: l.index, market: new PublicKey(l.market) }))));
   const claim = () => run("Claimed", async () => sendIxs(actor, [await claimIx(actor.publicKey!, new PublicKey(winnerMarket!))]));
@@ -84,7 +97,7 @@ function Window({ id }: { id: number }) {
     <div className="mx-auto w-[min(1200px,calc(100%-24px))] pt-14">
       <div className="flex flex-wrap items-center gap-3"><Link href="/windows" className="link text-[14px]">Windows</Link><span className="opacity-40">/</span><span className="label">Window {w.id}</span></div>
       <h1 className="display mt-4 text-[clamp(36px,5vw,64px)]">{w.settled ? `Settled at ${pct(w.realizedBps)} a year` : expired ? "Ready to settle" : `Closes in ${dur(left)}`}</h1>
-      <div className="mt-4 flex flex-wrap gap-2.5"><span className="pill"><span className="dot dot-ember" />{REHEARSAL_LABEL}</span><span className="pill num">{fmtTime(w.startTs)} to {fmtTime(w.endTs)}</span>{!w.settled ? <span className="pill">Share this cap <CopyChip label="copy link" value={`https://dial.to/?action=solana-action:${encodeURIComponent(`${typeof window !== "undefined" ? window.location.origin : ""}/api/actions/cap?window=${w.id}&leg=${Math.max(0, w.legCount - 1)}&amount=5`)}`} /></span> : null}<a className="pill link" href={ex.addr(w.group)} target="_blank" rel="noreferrer">pm-AMM group {short(w.group)}</a></div>
+      <div className="mt-4 flex flex-wrap gap-2.5" data-tour="window"><span className="pill"><span className="dot dot-ember" />{REHEARSAL_LABEL}</span>{isShortWindow(w) ? <span className="pill">{SHORT_WINDOW_LABEL}</span> : null}<span className="pill num">{fmtTime(w.startTs)} to {fmtTime(w.endTs)}</span>{!w.settled ? <span className="pill">Share this cap <CopyChip label="copy link" value={`https://dial.to/?action=solana-action:${encodeURIComponent(`${typeof window !== "undefined" ? window.location.origin : ""}/api/actions/cap?window=${w.id}&leg=${Math.max(0, w.legCount - 1)}&amount=5`)}`} /></span> : null}<a className="pill link" href={ex.addr(w.group)} target="_blank" rel="noreferrer">pm-AMM group {short(w.group)}</a></div>
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[1.15fr_1fr]">
         <div className="grid content-start gap-6">

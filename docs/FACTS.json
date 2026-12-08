@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-08T08:11:46.604Z",
+  "generatedAt": "2026-12-08T09:27:41.977Z",
   "generator": "scripts/facts.ts",
   "build": {
     "firstCommit": "2026-12-08T05:35:29+00:00",
-    "commits": 16,
+    "commits": 19,
     "authors": [
       "0xkinno"
     ]
@@ -291,13 +291,78 @@
       "max": 78
     }
   },
+  "traction": {
+    "since": "2026-12-08",
+    "sinceUnix": 1796712468,
+    "markets": 40,
+    "trades": 21,
+    "volumeUsdc": 64.3,
+    "feesUsdc": 1.286,
+    "deposits": 36,
+    "depositedUsdc": 1520,
+    "claims": 3,
+    "wallets": 3,
+    "nonTeamWallets": 0,
+    "nonTeamTrades": 0,
+    "note": "Distinct wallets other than the team's, counted from swap, deposit_liquidity and claim_winnings instructions on our markets. Volume counts USDC into YES or NO. Fee is the 2% pm-AMM swap fee on that volume."
+  },
   "devnet": {
     "deployed": true,
-    "windows": 5,
-    "settlements_total": 4,
-    "settlements_recomputed_match": 4,
+    "windows": 10,
+    "settlements_total": 8,
+    "settlements_recomputed_match": 8,
     "resolver_keys": 0,
     "authorityPda": "BkeGzeXWy9oCntUowVRib4DgduS27snS5gTspAHQVkWj",
     "settleSigners": []
+  },
+  "paidReceipt": {
+    "windows": 3,
+    "settled": 3,
+    "paidAboveBand0": 2,
+    "totalClaimedMusdc": 14.225815,
+    "rows": [
+      {
+        "id": 7,
+        "custody": "USDC",
+        "edges": [
+          480,
+          490,
+          500
+        ],
+        "realizedBps": 506,
+        "winningLeg": 3,
+        "claimedMusdc": 7.112868,
+        "settleSig": "XBYNZLNEngJW9tw5s7hXJyCfZgY19S7KtzrysoDKWmbXE8gjm59Yrt8XJ1kHgAZ8nued4NNDwrsZswA4nQp48GP",
+        "claimSig": "RmzrVNH9HswCfEgV3jXyRmkDdPM5hboBDeiXNehJUzssrUc9P5EJTiJbRLE16WZPToKGzQae1eaHrb4MQ4nTZ17"
+      },
+      {
+        "id": 8,
+        "custody": "USDC",
+        "edges": [
+          490,
+          500,
+          510
+        ],
+        "realizedBps": 495,
+        "winningLeg": 1,
+        "claimedMusdc": 0,
+        "settleSig": "AvVyH3kFzUKpP39cJgpJQzYA1c7MYojv25UxeJJHeWYcgsZBGfaZWKPvFTUN4abYKYnhz236TsPpNLqST9y47Yv",
+        "claimSig": "no claim: the trader held no tokens on the winning band"
+      },
+      {
+        "id": 9,
+        "custody": "USDC",
+        "edges": [
+          500,
+          510,
+          520
+        ],
+        "realizedBps": 512,
+        "winningLeg": 2,
+        "claimedMusdc": 7.112947,
+        "settleSig": "45hGiRYDW66N2T27xUvLcynVqv6gG1ja9gd2ggDMcWTtyj3nx2xd7Hu3BMdkHBg39i3Xuv1a3nywAkCgfRnNLibZ",
+        "claimSig": "46D5a2tBhPkQe6BvCgqjRhSwsDC8ffAFEZcYD54hTxv5syBwU3kzxCCYN2ka8U3kpANRdxJw7BoV2FguJvFtMMQq"
+      }
+    ]
   }
 }

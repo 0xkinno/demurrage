@@ -56,7 +56,7 @@ export function Recompute({ w }: { w: WindowView }) {
     ["pm-AMM group agrees", w.groupResolved ? `group winning leg ${w.groupWinningLeg}` : "group not resolved", gOk],
   ];
   return (
-    <div className={`card card-solid ${all ? "!border-green/50" : "!border-[#C0262D]/50"}`} aria-live="polite">
+    <div data-tour="recompute" className={`card card-solid ${all ? "!border-green/50" : "!border-[#C0262D]/50"}`} aria-live="polite">
       <div className="flex items-center justify-between gap-3"><div className="label flex items-center gap-2"><Icon.recompute size={16} />Recompute in your browser</div><span className={`pill !font-bold ${all ? "!bg-green !text-white" : "!bg-[#C0262D] !text-white"}`}>{all ? "MATCH" : "MISMATCH"}</span></div>
       <ul className="mt-4 grid gap-2.5 text-[14.5px]">{rows.map(([t, d, ok]) => <li key={t} className="flex items-start justify-between gap-4 border-b hair pb-2.5"><span>{t}<span className="mt-0.5 block text-[12.5px] opacity-72 num">{d}</span></span><span className={ok ? "font-bold text-green" : "font-bold text-[#C0262D]"}>{ok ? "match" : "mismatch"}</span></li>)}</ul>
       <p className="mt-3 text-[12.5px] leading-relaxed opacity-72">I_start {w.iStart} · I_end {w.iEnd} · window {fmtTime(w.startTs)} to {fmtTime(w.tSettle)} · settle lag {w.tSettle - w.endTs} s.</p>

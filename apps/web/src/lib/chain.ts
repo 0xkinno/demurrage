@@ -1,13 +1,14 @@
 import { Connection, PublicKey } from "@solana/web3.js";
 import { DemurrageClient, decodeConfig, decodeWindow, decodeMirror, decodePmMarket, decodePmGroup, type WindowAccount } from "@demurrage/client";
 import { priceYes, realizedBps, bandOf, indexNow, type CurveState } from "@demurrage/core";
+import { symbolOf } from "@demurrage/jupiter";
 import { DEMURRAGE_PROGRAM_ID } from "./env";
 
 export const dem = new DemurrageClient(DEMURRAGE_PROGRAM_ID);
 
 export interface LegView { index: number; market: string; priceYes: number; resolved: boolean; won: boolean | null; endTs: number; lZero: number; pricing: { lZero: number; reserveYes: number; reserveNo: number; lastAccrualTs: number; endTs: number } | null }
 export interface WindowView {
-  id: number; groupId: string; custody: string; indexAccount: string; collateralMint: string; group: string; opener: string;
+  id: number; groupId: string; custody: string; symbol: string; indexAccount: string; collateralMint: string; group: string; opener: string;
   startTs: number; endTs: number; iStart: string; legCount: number; edges: number[]; legs: LegView[]; legsAttached: number;
   settled: boolean; tSettle: number; iEnd: string; realizedBps: number; winningLeg: number; groupResolved: boolean; groupWinningLeg: number;
   ifSettledNow?: { realizedBps: number; band: number; iNow: string } | null;
@@ -36,6 +37,10 @@ export async function readSnapshot(c: Connection, now = Math.floor(Date.now() / 
   const ids: number[] = []; for (let i = count - 1; i >= 0 && ids.length < limit; i--) ids.push(i);
   const winAccs = ids.length ? await c.getMultipleAccountsInfo(ids.map((i) => dem.pdas.window(i))) : [];
   const wins: WindowAccount[] = winAccs.map((a) => decodeWindow(a!.data));
+  const mirrorKeys = [...new Set(wins.map((w) => w.indexAccount.toBase58()))];
+  const mirrorAccs = mirrorKeys.length ? await c.getMultipleAccountsInfo(mirrorKeys.map((k) => new PublicKey(k))) : [];
+  const mirrorMap = new Map<string, ReturnType<typeof decodeMirror>>();
+  mirrorKeys.forEach((k, i) => { const a = mirrorAccs[i]; if (a) mirrorMap.set(k, decodeMirror(a.data)); });
   const groupKeys = wins.map((w) => w.group);
   const legKeys = wins.flatMap((w) => w.legs.filter((l) => !l.equals(PublicKey.default)));
   const [groupAccs, legAccs] = await Promise.all([groupKeys.length ? c.getMultipleAccountsInfo(groupKeys) : [], legKeys.length ? c.getMultipleAccountsInfo(legKeys) : []]);
@@ -50,12 +55,13 @@ export async function readSnapshot(c: Connection, now = Math.floor(Date.now() / 
         pricing: m ? { lZero: m.lZero, reserveYes: m.reserveYes, reserveNo: m.reserveNo, lastAccrualTs: m.lastAccrualTs, endTs: m.endTs } : null };
     });
     let ifSettledNow: WindowView["ifSettledNow"] = null;
-    if (!w.settled && mirror) {
-      const st = curveFromMirror(mirror); const iNow = indexNow(st, BigInt(now));
+    const wMirror = mirrorMap.get(w.indexAccount.toBase58());
+    if (!w.settled && wMirror) {
+      const st = curveFromMirror(wMirror); const iNow = indexNow(st, BigInt(now));
       const r = iNow !== null ? realizedBps(w.iStart, iNow, w.startTs, BigInt(now)) : null;
       if (iNow !== null && r !== null) ifSettledNow = { realizedBps: Number(r), band: bandOf(r, w.edges), iNow: iNow.toString() };
     }
-    return { id: Number(w.windowId), groupId: w.groupId.toString(), custody: w.custody.toBase58(), indexAccount: w.indexAccount.toBase58(), collateralMint: w.collateralMint.toBase58(),
+    return { id: Number(w.windowId), groupId: w.groupId.toString(), custody: w.custody.toBase58(), symbol: symbolOf(w.custody.toBase58()) ?? "custody", indexAccount: w.indexAccount.toBase58(), collateralMint: w.collateralMint.toBase58(),
       group: w.group.toBase58(), opener: w.opener.toBase58(), startTs: Number(w.startTs), endTs: Number(w.endTs), iStart: w.iStart.toString(), legCount: w.legCount, edges: w.edges,
       legs, legsAttached: w.legsAttached, settled: w.settled, tSettle: Number(w.tSettle), iEnd: w.iEnd.toString(), realizedBps: Number(w.realizedBps), winningLeg: w.winningLeg,
       groupResolved: !!g?.resolved, groupWinningLeg: g?.winningLeg ?? 255, ifSettledNow };

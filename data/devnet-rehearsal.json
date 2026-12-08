@@ -88,6 +88,189 @@
         "iEnd": "1090781755"
       },
       "claimedBaseUnits": "43650627"
+    },
+    {
+      "id": 7,
+      "tight": true,
+      "custody": "USDC",
+      "edges": [
+        480,
+        490,
+        500
+      ],
+      "groupId": "1796721505554",
+      "endTs": 1796721985,
+      "startTs": 1796721505,
+      "legs": [
+        "9jFcDMm96HzuR3kaqtVXD2Tn7K3HCk5zkNoCuHy45vDF",
+        "7dqMq7r27JALR2YQxgFPTt18Yhcck39FB3fdcyvW9hs7",
+        "GDpnjVvhn7sk2VRJqxyuecBU89VTX4JrFRi4cHMh6yut",
+        "ATz1mmVym6jwVmatWij3twwZrfqgRsrwqSjdsZQ8bUeX"
+      ],
+      "boughtLegs": [
+        2,
+        3
+      ],
+      "sigs": {
+        "mirror": "34xGYnQjLg252MMMgDbLiPZuPR8kwBDRgzjFUzbTSBgH4F6n2QGb4Qa33Z8dc9dDgUTZCCaySW8drAmf5uqLj128",
+        "open": "2f8iG46BFViRE5hWrt5nDU4TjV7qqaD9utyuRBjZRqkKkVeCrskeMQZ9pWrgj3bjunfzxE8iXTN38qEsa59cvNEq",
+        "legs": [
+          "cAKM8x5hMEX2NMdrj5swMFwkm8MfM5BVsxCBXfuG9JyEL9rh12RsLdo2EouT83CGWaF3mXXNRectXp9cMCY6Rj6",
+          "Q2TK57GzYVpVSiwwufFvZGoW8mH2LQXGzkmAP9ginZMuXLAFDwZN8UrgdakFGTBxLZcWhFy7vuFGeuEzyfEGVaq",
+          "4MCu54hVP7tHV7ekfA3pTUASXzxaJoDP5aRwttgTViMnZfgPuM4wYdCh37qVjMYRg4BFhURZ163RSkEmLqpj1bb7",
+          "3RiRro8ohucggNxpogFkkQP1JXpYouB7QGmaudgKBePMvfiwRUjTNrNcATussLiJpwC2cAqkTYM9d7RSFwPcwM6u"
+        ],
+        "deposits": [
+          "2Jbc8vuoot7rDrirc7AGamv3D56TwHTEMbhEeSZ1ykoZWGpgehfbQyENCFXvAMETh8UQuz341BacKR4m8EvhDeM5",
+          "33WfRJgkTVccEiH5j6dZVrtAfyPcTFizLsowPUKBNY8St3bw4Y5bGg52SX8ZZBrbsZ34cY2yXgNRzqnHYy2oRA14",
+          "qqKL6xcnenptK8tsfohkWSnZky8SSny6mj3NQSwDDvkxViccVsm9yQQtUnNg6YgyPZ8p3Nd71QNNg4mAiGuoLSa",
+          "uHzUNwrkikkKm9ZugqjdLzfRfAhG48Evh4ETubBDVXTFdUWWFdmkDLwtAecRoPrL5n3sQGayvmbgh2CP959agsJ"
+        ],
+        "buys": [
+          "3eA9MGzp7c6qEG7dMQTUu3qNQiUWHeAUHaTTNT3KaApW22wa9xPUL3ephCpi8i3qoViRiMWWgUce4wvxExWETJFq",
+          "4uiQbFQSaqbmrfmm2neJo1THbgkA8LaiyDKVr5M7SfHYYPnNqNQtjFXa28g3bTds7Zma81KS7mFABnHJfrdLeuXt"
+        ],
+        "mirrorEnd": "3nz5ghvKvzghygfihbZz8pKDB5meFqxLmD4cmEUcUQwhqfubG3ZtrGTkYUKhPn54ibKaLSPkcZv3quzrLHcXikUo",
+        "settle": "XBYNZLNEngJW9tw5s7hXJyCfZgY19S7KtzrysoDKWmbXE8gjm59Yrt8XJ1kHgAZ8nued4NNDwrsZswA4nQp48GP",
+        "cascade": [
+          "3CWdDZpVXYcGexHv3D4CPRfbCDY2YH5mhMeT5EUpyW82twGX26yxwH6NqMK5HxSu2ihEGz3ZkNMhNQLpwpNBQ8z5",
+          "wu7cL2TT2iriyKRAUQjgenW3tSnjXYSNwxDPDHHM57ubqzSpi6wdPqXDQC4ZB1cyArFZd1t2cZcSmeSNYSShuA2",
+          "3i9XnT2TtGCkw99uYCkvq3STMFv2KUdEw17aLBM9rgGWbXGCNUY57qdxjyHNvj7veysLP6DzRvn9o7MC1D1KZbhA",
+          "3BDLDjxBXus7rVhBF8TrW2GzUSkJQS1AEH5ryfhibudBpeTFavyR6GDqxxT74qpigDsAtyTpfrUXaK7SYt4B8aaS"
+        ],
+        "claim": "RmzrVNH9HswCfEgV3jXyRmkDdPM5hboBDeiXNehJUzssrUc9P5EJTiJbRLE16WZPToKGzQae1eaHrb4MQ4nTZ17"
+      },
+      "label": "Short rehearsal window, bands set around the live rate. Index copied from mainnet.",
+      "settled": {
+        "realizedBps": "506",
+        "winningLeg": 3,
+        "iStart": "256531155",
+        "iEnd": "256531936"
+      },
+      "claimedBaseUnits": "7112868",
+      "paysAboveBand0": true
+    },
+    {
+      "id": 8,
+      "tight": true,
+      "custody": "USDC",
+      "edges": [
+        490,
+        500,
+        510
+      ],
+      "groupId": "1796721537591",
+      "endTs": 1796722017,
+      "startTs": 1796721537,
+      "legs": [
+        "LXwZLMHN27arST5gcNovg7nUQfVVZN379uLPEZWnwPQ",
+        "4NfdA4SSrJULR7vzCnucrCTEDZUsLfuooxHHpMNTdBU9",
+        "9JCEFBNMZineB7TZuckGHepF6BEUFnh1GaVzc8ppaMk",
+        "5oeuWYzzbZxwXieZb6sk1PZ3b1KTN32Zvztdu8aVTDCH"
+      ],
+      "boughtLegs": [
+        2,
+        3
+      ],
+      "sigs": {
+        "mirror": "22o5Nr51wvEt2sMBmTpSqnnFb64PRKBmJpkosTgYH3Bj68Xwh47wpaVzq6SBRecBubxYmbfPqKrq4fwhYF77g7TS",
+        "open": "4ug6rS75UzjRPJ7Fsq5gKxSpc1amYoKqZ5nyUSDVvccnfo5psD4PXPzUvNBY3H9P5ahs1GkUBKewPYj782bzDgPf",
+        "legs": [
+          "5dV96BNiWaBJtHL5bwNmMyTdQ2MsE9t9sPVxJ6k5yBYRJqFgqfMNTZhfsU4b1JEZtUTXJBTtRhHRjMdJ8m6nHcAd",
+          "HKNfuE9PmmVA9VWgPsF1dSDi2Ap2BEptUirqTkDnrZmDxQ45jtnWHnWhzorfUXMt582tcKzDnjHsE8w3f7DwGGM",
+          "vEZ6uh5N6BcRKiZsBk2RBY36XFQv58Z6GkP6ZXE2RDhbTUTdR7Rdf7oGyHbqcwq4WVsoKCz6uskke1aUkHceP4D",
+          "5xe49LmfhtSj1x9ZE78PXGQAGzPD2XAomF6QhGxPcxoXsnEAJwn31p9s2q4PXisoekFdf8rJzqXjBfBq7UAW6WXh"
+        ],
+        "deposits": [
+          "5xDUBSyaZvahAV5JYwrX5YttS7t2NdUrFQiY5dC1kgHvcSK1mdx2ZzcdVB9BBQDJVnhi2ZxTBN9Yeg5VzdZfuhBY",
+          "5LeW2d7q3wgvip86scJtRJ8JrzjdqCY49vEmirQHBDBeHY7VkmKG59dCkDBPg1imFtER7j3NBQURB2zvoygSvk4Q",
+          "nv6HadcJiTw6qoa15LbiAjTRfnC56hJACdzE17ge3Du73PpraFD9RpFjNYWC23bUePPddwSKkX3sgRFPcSGzVyp",
+          "2H21sV7xbNVmW9Z2Uaa35fc45QpPjkq1omJ3uW1v4yD6zkNkiySGmavUMU6Dzzytvdch5eb1d7HSnJijBNeBpMyx"
+        ],
+        "buys": [
+          "4rj5BKePfrkmgmf5KXXhKa9tgCjyNg4n9XQGwxvfEhgBMp1tnmPKHGwBb2FReR6eKF2XS8CEHwCAdhcUn6Bmi9P",
+          "4ChkCZJs77BF1YPw4jEPWLsBuu4tGNQY93EWBC2f5tc8vigBLGDMGaHJUGghG8V5iyCZaAVcnJNGeusg5TCt87eg"
+        ],
+        "mirrorEnd": "qcw3WhU1GYVCk911juksea1P2heWi1kEjnMuBNWESwtqroCMg7FYwDbpMo4MBEoz41onoXEwhTEpWXcqtAc23Js",
+        "settle": "AvVyH3kFzUKpP39cJgpJQzYA1c7MYojv25UxeJJHeWYcgsZBGfaZWKPvFTUN4abYKYnhz236TsPpNLqST9y47Yv",
+        "cascade": [
+          "5vD2owSmFqRBThiRBRw6xo2gELPjXtc9xr9YJVbqNnrAEbHhhgSKkTkd2GPQQ2C1wU2MQFvDBgy1q4VxD8fAERM2",
+          "vWG1zZr3RENzBTXwSegCxWjxqzVTWGNFJYFvAzxopN1ej5G8XBN2XNEBxT6EATNkuW79HVHjtikyKfndEb6tzKk",
+          "5DqbnAsZZsyJCayJbntsQnt8nL46EMsP2bnHR9F6114DYvrjRLTMDAzQbKDK7Qwqbx5M1HYSsrNErDhu6SZQXEZR",
+          "29bnJ4akKCR3UQ38QMdBfCUPBqsS2xKrkfjZuugesELtHy7NFwMfR9awfq3Qhu7548QM4aqqD9q3hALXiQwEQ4US"
+        ],
+        "claim": "no claim: the trader held no tokens on the winning band"
+      },
+      "label": "Short rehearsal window, bands set around the live rate. Index copied from mainnet.",
+      "settled": {
+        "realizedBps": "495",
+        "winningLeg": 1,
+        "iStart": "256531218",
+        "iEnd": "256531982"
+      },
+      "claimedBaseUnits": "0",
+      "paysAboveBand0": false
+    },
+    {
+      "id": 9,
+      "tight": true,
+      "custody": "USDC",
+      "edges": [
+        500,
+        510,
+        520
+      ],
+      "groupId": "1796721569704",
+      "endTs": 1796722049,
+      "startTs": 1796721569,
+      "legs": [
+        "26PxKrXXXZNLC2G86dACfuewDnQiGKkPDieaK78dWEwJ",
+        "7qGm1cuVDh9QVR1x7gqq6KCGghc8FPLGGuiwe1KUNtuF",
+        "4k3g8MpSs91jHsKFiQfAjtYmpPCSyZuLpHHzLAmChb2R",
+        "9VFSWsRpmPc1vGcd6aJTu5UWQasc3WXxKYQjdL3btVoF"
+      ],
+      "boughtLegs": [
+        2,
+        3
+      ],
+      "sigs": {
+        "mirror": "4tMNwM4bAQNrUEqwu4M2v9vEbL3VXWno58n2gWqt1Azs9hiSzowqRyUe1rwEhfJRwvegvVM5rqPRkCajWML8zByy",
+        "open": "wkGuiatq7Mm5YPqnyMXgeELoS7cfFBRSfaFHVvu2CSty7XMCAAGCCcv3QKw7YCV1Emdt7imageJsZFqUARKqfQP",
+        "legs": [
+          "64iRkEyL9tRiG7nL5YFj2L75V3bXZS8bjyBwrpwijqcUR7h7xh4MMqsFKar39XCfoxYnsSZpk65tD6hS7j7nFYBp",
+          "bBemRCzrYdHFXYn83W8J7eXHtGUFCoJXuN2MMUkikxmonbshrJ9W2L6T7JZFEtsvieydN4tCDYCgYuGkNyaMBb3",
+          "4DotcnWsdCaww9CsgbE92pfmQwuhuKwqzeeLWhLwyGLkxKQwzNk3jRgXCs2xw7V6gaiKteXSKuMt493mJ8wxBzmC",
+          "4wEbLEBoW9fxUh4WPLyFQm7vkDvArkuMtsYurxby38nqspVkPuu6s9DZfrSGZYj4JSAp1eUtpqZG7avhEEx4AZu8"
+        ],
+        "deposits": [
+          "4sHSXGT1ZLyaHRHSEpuQDeA61jACZRXuHjBaT7RMTSh3YsfMgNk54Up8B8PsJzzjvjGitEofWdc5sZBiCHqf9FTJ",
+          "5oKpP95GGMBjS2vshfi9kDC7MQyXeVbs8Ji9sE8GCorM6qDaPkgPCeFZrrqs96b6VttFiTQn9xQQTK2R1nRu8XrW",
+          "3WuwJjRGZXUoDHvMLgrFnpgmY9EgCckPDtSEEh4Qy286jmTjchLTcLpqotSaLiFWJtP97FYfT34SccBnrYSZzq3C",
+          "44ijyacBoXF4fqK7iDmyQPNgLrv1KWgETup7G2FWqrbypSCz1nta6zB5w4N9N5CcF9CwrB9bHRmFcqeVj7jyK8qR"
+        ],
+        "buys": [
+          "5sk8fuQx6uAsN88DCdeLkTuZ9NSSrvJXn19aGbYSTL8fpUvZ4jnx3SnsdNABJgyDhVMQETCGuS74r4BGCqhDtoV6",
+          "5iCJHTi2TCaSPuL5RP5rgXF7tAM6aykqQbNrgYBtrxs1ZGNfNjdDNBVqBcW6yw6qMQURAsD2D5VH1MDvR9ciE6Sv"
+        ],
+        "mirrorEnd": "5mVuHNQ5aP2finPTYsBouHj8gR42kY49aJjoiEZvrybR73QUH7944aPhFobqMURATkxToDw5BdAbXti4mnAedtEU",
+        "settle": "45hGiRYDW66N2T27xUvLcynVqv6gG1ja9gd2ggDMcWTtyj3nx2xd7Hu3BMdkHBg39i3Xuv1a3nywAkCgfRnNLibZ",
+        "cascade": [
+          "6TfYwPMkULnQyeRJqR74nLv5LVY6NsNTpVFzMBzvNLzTj5846kGoFbeKB6LgHSicYwp1SmAiDMAqX7Hsr79jKVN",
+          "3nJSMRpnWXn2W1iMUYsChthxJLyvnCsgWHQgC3v6duxNWM45W5fExq6gd5dBuHsmSi5GNymtZMBoTx8UwsmESyx2",
+          "43wVoMqiLMKxYc7nVMv4Vm9J5j2fDhANZhbngZpD8YkcuAXE3NqK2dt1byV8De22Z3fTUBwJEFucSeBE3yeANFcq",
+          "5Ai8NerS4YQo3vu2qTDR9iMRZcPswSffwNrkBL9SsKL1AbmsXZcFpDE91zJPaTj4Lx4ATa5WutuhZYyqz29yQTjB"
+        ],
+        "claim": "46D5a2tBhPkQe6BvCgqjRhSwsDC8ffAFEZcYD54hTxv5syBwU3kzxCCYN2ka8U3kpANRdxJw7BoV2FguJvFtMMQq"
+      },
+      "label": "Short rehearsal window, bands set around the live rate. Index copied from mainnet.",
+      "settled": {
+        "realizedBps": "512",
+        "winningLeg": 2,
+        "iStart": "256531251",
+        "iEnd": "256532039"
+      },
+      "claimedBaseUnits": "7112947",
+      "paysAboveBand0": true
     }
   ]
 }
