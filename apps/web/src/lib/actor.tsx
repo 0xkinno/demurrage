@@ -109,7 +109,16 @@ export async function sendIxs(actor: Actor, ixs: TransactionInstruction[], onSta
   const signed = await actor.signTransaction(build(units));
   onStatus?.("Sending");
   const sig = await c.sendRawTransaction(signed.serialize(), { skipPreflight: true });
-  const res = await c.confirmTransaction({ signature: sig, blockhash, lastValidBlockHeight }, "confirmed");
-  if (res.value.err) throw new Error(`Transaction failed: ${JSON.stringify(res.value.err)}`);
-  return sig;
+  // The RPC proxy is HTTP only, so confirm by polling signature status instead of a websocket subscription.
+  for (;;) {
+    const st = (await c.getSignatureStatuses([sig])).value[0];
+    if (st?.err) throw new Error(`Transaction failed: ${JSON.stringify(st.err)}`);
+    if (st && (st.confirmationStatus === "confirmed" || st.confirmationStatus === "finalized")) return sig;
+    if ((await c.getBlockHeight("confirmed")) > lastValidBlockHeight) {
+      const last = (await c.getSignatureStatuses([sig], { searchTransactionHistory: true })).value[0];
+      if (last && !last.err) return sig;
+      throw new Error(`Signature ${sig} has expired: block height exceeded.`);
+    }
+    await new Promise((r) => setTimeout(r, 900));
+  }
 }
