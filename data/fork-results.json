@@ -137,10 +137,33 @@
   ],
   "rentPerWindowLamports": "165830720",
   "liveBytesSettle": {
-    "iStart": "1096764738",
-    "iEnd": "1096778892",
+    "iStart": "1096765420",
+    "iEnd": "1096779574",
     "realizedBps": 1234,
     "band": 0
   },
+  "quoteCheck": [
+    {
+      "usdcIn": 5000000,
+      "actual": 17808376,
+      "quote": 17808374,
+      "quoteNoRescale": 23823390,
+      "errBps": 0
+    },
+    {
+      "usdcIn": 20000000,
+      "actual": 51222682,
+      "quote": 51222681,
+      "quoteNoRescale": 51222681,
+      "errBps": 0
+    },
+    {
+      "usdcIn": 60000000,
+      "actual": 94230428,
+      "quote": 94230421,
+      "quoteNoRescale": 94230421,
+      "errBps": 0
+    }
+  ],
   "programBytes": 275184
 }

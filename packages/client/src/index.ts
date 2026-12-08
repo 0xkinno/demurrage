@@ -157,3 +157,27 @@ export const ERRORS = ["Paused","BadWindowId","BadDuration","BadEdges","Authorit
   "GroupMismatch","MintMismatch","AlreadySettled","NotSettled","NotExpired","LegsIncomplete","BadLegIndex","LegExists","IndexWentBackwards","Math","MirrorDisabled",
   "NotRecorder","StaleMirror","BadMode"];
 export const errorName = (code: number) => (code >= 6000 && code - 6000 < ERRORS.length ? ERRORS[code - 6000] : `Custom(${code})`);
+
+// ------------------------------------------------------------------ pm-AMM account decoders (offsets from the pm-AMM IDL)
+const dvOf = (b: Uint8Array) => new DataView(b.buffer, b.byteOffset, b.byteLength);
+const u128At = (d: DataView, o: number) => d.getBigUint64(o, true) | (d.getBigUint64(o + 8, true) << 64n);
+const fx = (v: bigint) => Number(v) / 2 ** 48; // I80F48 raw bits to float
+
+export interface PmMarket {
+  authority: PublicKey; marketId: bigint; collateralMint: PublicKey; yesMint: PublicKey; noMint: PublicKey; vault: PublicKey;
+  startTs: number; endTs: number; lZero: number; reserveYes: number; reserveNo: number; lastAccrualTs: number;
+  resolved: boolean; winningSide: number; initialPriceBps: number; group: PublicKey;
+}
+export function decodePmMarket(data: Uint8Array): PmMarket {
+  const d = dvOf(data); const pk = (o: number) => new PublicKey(data.slice(o, o + 32));
+  return { authority: pk(8), marketId: d.getBigUint64(40, true), collateralMint: pk(48), yesMint: pk(80), noMint: pk(112), vault: pk(144),
+    startTs: Number(d.getBigInt64(176, true)), endTs: Number(d.getBigInt64(184, true)),
+    lZero: fx(u128At(d, 192)), reserveYes: fx(u128At(d, 208)), reserveNo: fx(u128At(d, 224)), lastAccrualTs: Number(d.getBigInt64(240, true)),
+    resolved: data[312] === 1, winningSide: data[313], initialPriceBps: d.getUint16(379, true), group: pk(381) };
+}
+export interface PmGroup { authority: PublicKey; groupId: bigint; startTs: number; endTs: number; legCount: number; legs: PublicKey[]; resolved: boolean; winningLeg: number }
+export function decodePmGroup(data: Uint8Array): PmGroup {
+  const d = dvOf(data); const pk = (o: number) => new PublicKey(data.slice(o, o + 32)); const n = data[64];
+  return { authority: pk(8), groupId: d.getBigUint64(40, true), startTs: Number(d.getBigInt64(48, true)), endTs: Number(d.getBigInt64(56, true)),
+    legCount: n, legs: Array.from({ length: n }, (_, i) => pk(65 + 32 * i)), resolved: data[1089] === 1, winningLeg: data[1090] };
+}

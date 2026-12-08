@@ -1,0 +1,14 @@
+{
+  "name": "@demurrage/web", "version": "0.1.0", "private": true,
+  "scripts": { "dev": "next dev -p 3100", "build": "next build", "start": "next start -p 3100", "typecheck": "tsc --noEmit" },
+  "dependencies": {
+    "@demurrage/client": "workspace:*", "@demurrage/core": "workspace:*", "@demurrage/jupiter": "workspace:*",
+    "@pm-amm/sdk": "0.2.0", "@anchor-lang/core": "^1.0.1", "@solana/web3.js": "^1.98.4", "@solana/spl-token": "^0.4.14",
+    "@solana/wallet-adapter-base": "^0.9.27", "@solana/wallet-adapter-react": "^0.15.39", "@solana/wallet-adapter-wallets": "^0.19.37",
+    "bs58": "^6.0.0", "buffer": "^6.0.3", "framer-motion": "^12.0.0", "lightweight-charts": "^5.0.0",
+    "next": "^15.5.0", "react": "^19.1.0", "react-dom": "^19.1.0", "bn.js": "^5.2.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0", "tailwindcss": "^4.1.0", "typescript": "^5.8.3", "@types/node": "^22.0.0", "@types/react": "^19.1.0", "@types/react-dom": "^19.1.0"
+  }
+}

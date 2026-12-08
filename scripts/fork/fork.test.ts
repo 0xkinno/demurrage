@@ -2,9 +2,11 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { Keypair, PublicKey } from "@solana/web3.js";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
-import { bandOf, indexNow, realizedBps, type CurveState } from "@demurrage/core";
+import { bandOf, indexNow, realizedBps, quoteBuy, fixedToNumber, type CurveState } from "@demurrage/core";
 import { decodeCustody, CUSTODIES } from "@demurrage/jupiter";
-import { MODE_JUPITER, MODE_MIRROR, pm, decodeSettledLog, decodeConfig, type MirrorSnap } from "@demurrage/client";
+import { MODE_JUPITER, MODE_MIRROR, pm, decodeSettledLog, decodeConfig, decodePmMarket, type MirrorSnap } from "@demurrage/client";
+import { createRequire } from "node:module";
+const { i80f48ToNumber: i80 } = createRequire(import.meta.url)("@pm-amm/sdk/math") as { i80f48ToNumber: (x: any) => number };
 import { Fork, ROOT, JUP, PROGRAM_KEY, PROTOCOL_DAO } from "./harness";
 
 const EDGES = [1250, 2500, 5000]; // four bands: <12.5%, 12.5 to 25, 25 to 50, 50% and above (annual)
@@ -210,6 +212,29 @@ describe("mainnet fork: real pm-AMM + Metaplex binaries, real Jupiter custody by
     expect(w.iEnd).toBe(expectI);
     expect(w.realizedBps).toBe(realizedBps(w0.iStart, expectI, w0.startTs, BigInt(f.now))!);
     (results as any).liveBytesSettle = { iStart: w0.iStart.toString(), iEnd: w.iEnd.toString(), realizedBps: Number(w.realizedBps), band: w.winningLeg };
+  });
+});
+
+describe("pm-AMM quote port against the real binary", () => {
+  it("predicts tokens out for a buy within tolerance (rescaled reserves)", async () => {
+    const { id, groupId, r } = await openWindow({ duration: 86400 }); must(r, "open"); await addLegs(id, groupId);
+    const w = f.window(id); const market = w.legs[2];
+    must(f.send([await f.pm.ix.depositLiquidity({ signer: lp.publicKey, market, amount: 100_000_000n })], [lp]), "deposit");
+    f.warp(7200);
+    const read = () => { const m = decodePmMarket(Buffer.from(f.svm.getAccount(market)!.data));
+      return { lZero: m.lZero, reserveYes: m.reserveYes, reserveNo: m.reserveNo, lastAccrualTs: m.lastAccrualTs, endTs: m.endTs }; };
+    const amounts = [5_000_000, 20_000_000, 60_000_000]; const rows: any[] = [];
+    for (const amt of amounts) {
+      const st = read(); const yes = pm.yesMint(market), no = pm.noMint(market);
+      const q = quoteBuy(st, f.now, amt, "yes"); const qOld = quoteBuy(st, f.now, amt, "yes", false);
+      const before = f.tokenBalance(trader.publicKey, yes);
+      const swap = await f.pm.ix.swap({ signer: trader.publicKey, market, direction: "usdcToYes", amountIn: BigInt(amt), minOutput: 1n, creatorAuthority: authority });
+      must(f.send([f.ataIx(trader.publicKey, yes, trader.publicKey), f.ataIx(trader.publicKey, no, trader.publicKey), swap], [trader]), "swap");
+      const got = Number(f.tokenBalance(trader.publicKey, yes) - before);
+      rows.push({ usdcIn: amt, actual: got, quote: Math.round(q.tokens), quoteNoRescale: Math.round(qOld.tokens), errBps: Math.round(((q.tokens - got) / got) * 10_000) });
+    }
+    (results as any).quoteCheck = rows;
+    for (const r of rows) expect(Math.abs(r.errBps)).toBeLessThan(150); // within 1.5%
   });
 });
 
