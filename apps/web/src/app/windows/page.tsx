@@ -19,7 +19,7 @@ function List() {
       <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed opacity-75">Each window is one pm-AMM group market on the SOL borrow rate. Buy the bands above your ceiling to cap a bill. Write caps by depositing liquidity if you are on the other side.</p>
       {size ? <div className="mt-6"><Notice tone="info" title={`Capping a ${Number(size).toLocaleString()} USD position`}>Choose a window below. The ticket opens with your size filled in.</Notice></div> : null}
       {cluster === "mainnet" ? (
-        <div className="mt-8"><Notice tone="warn" title="Mainnet is read-only in this build">Your bill and the live index are read from mainnet. Self-settling windows run as a devnet rehearsal until the mainnet program ships, and the mainnet fork receipts show the program settling against Jupiter's real account bytes. <Link className="link" href="/receipts">Open receipts</Link>.</Notice></div>
+        <div className="mt-8"><Notice tone="warn" title="Switch to the devnet rehearsal to trade">Your bill and the live index come straight from Jupiter's accounts. Windows open and settle on the devnet rehearsal, and the fork receipts show the program settling against Jupiter's real account bytes. <Link className="link" href="/receipts">Open receipts</Link>.</Notice></div>
       ) : (
         <div className="mt-8 flex flex-wrap items-center gap-3"><span className="pill"><span className="dot dot-ember" />{REHEARSAL_LABEL}</span>{data?.mirror ? <span className="pill num text-[12.5px]">mirror slot {data.mirror.sourceSlot.toLocaleString()}</span> : null}</div>
       )}

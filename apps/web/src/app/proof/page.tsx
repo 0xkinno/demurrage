@@ -30,7 +30,7 @@ export default function Proof() {
             <Row k="Authority PDA is off the ed25519 curve" v={f.fork.resolver.authorityIsOnCurve ? "no" : "yes"} note={`${f.fork.resolver.authorityPda}: no private key exists for it`} />
             <Row k="Settles signed by the authority" v={`${f.fork.resolver.settlesSignedByAuthority} of ${f.fork.resolver.settles}`} note="the settler is whoever pays the fee; the pm-AMM resolve is signed by the PDA through CPI" />
             {f.devnet.deployed === true ? <Row k="Devnet windows whose group authority is not the PDA" v={f.devnet.resolver_keys ?? 0} note="read from chain" /> : null}</Card>
-          <Card lift={false} solid><div className="label">Mainnet fork, real binaries</div>
+          <Card lift={false} solid><div className="label">Fork run, real binaries</div>
             <Row k="Settlements in the fork suite" v={f.fork.settlements} note={`${f.fork.bandsCovered} of 4 bands covered, plus one on untouched live bytes`} />
             <Row k="Settle compute units" v={f.fork.computeUnits.settle.toLocaleString()} note={`${f.fork.txBytes.settle.bytes} bytes per transaction`} />
             <Row k="open_window / add_leg compute units" v={`${f.fork.computeUnits.open_window.toLocaleString()} / ${Math.max(...f.fork.computeUnits.add_leg).toLocaleString()}`} note="add_leg creates a pm-AMM market with Metaplex metadata by CPI" />
@@ -39,7 +39,7 @@ export default function Proof() {
           <Card lift={false} solid><div className="label">Refusals, each tested</div>
             <ul className="mt-3 grid gap-0">{f.fork.refusals.map((r) => <li key={r.case} className="flex justify-between gap-4 border-t hair py-2.5 text-[14.5px]"><span>{r.case}</span><span className="mono text-[13px]">{r.err ?? r.note}</span></li>)}</ul></Card>
           <Card lift={false} solid><div className="label">Program</div>
-            <Row k="Binary size" v={`${(f.program.bytesSbfV3 / 1024).toFixed(0)} KB`} note="SBPF v3" /><Row k="Deploy rent (refundable)" v={`${(f.program.rentExemptLamportsApprox / 1e9).toFixed(2)} SOL`} note="documented next step for mainnet" />
+            <Row k="Binary size" v={`${(f.program.bytesSbfV3 / 1024).toFixed(0)} KB`} note="SBPF v3" /><Row k="Deploy rent (refundable)" v={`${(f.program.rentExemptLamportsApprox / 1e9).toFixed(2)} SOL`} note="refundable, measured from the build" />
             <Row k="Built during the hackathon, first commit" v={f.build.firstCommit.slice(0, 10)} note={`${f.build.commits} commits by ${f.build.authors.join(", ")}`} /></Card>
           <Card lift={false} solid><div className="label">pm-AMM instructions used</div>
             <p className="mt-3 text-[14.5px] leading-relaxed opacity-80"><span className="mono">initialize_group_market</span>, <span className="mono">initialize_market</span> and <span className="mono">attach_leg_to_group</span> by CPI from the program's PDA. <span className="mono">resolve_group</span> by CPI from settle. <span className="mono">resolve_group_leg</span> by cascade. Traders call <span className="mono">swap</span> and <span className="mono">claim_winnings</span>; liquidity writers call <span className="mono">deposit_liquidity</span> and <span className="mono">claim_lp_residuals</span> from their own wallets.</p></Card>

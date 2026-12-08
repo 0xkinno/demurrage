@@ -44,8 +44,8 @@ export default function Receipts() {
         ))}
       </div>
 
-      <h2 className="display mt-16 text-[32px]">Mainnet fork receipts</h2>
-      <p className="mt-3 max-w-[70ch] text-[15.5px] leading-relaxed opacity-75">The deployed program binary run against the real pm-AMM and Metaplex binaries dumped from mainnet and Jupiter's real SOL custody account bytes, in JupiterCustody mode. The custody index is then advanced to land the realized rate in each band, and anyone settles. Reality rung: <b>program on devnet and mainnet fork against real Jupiter and pm-AMM bytes.</b></p>
+      <h2 className="display mt-16 text-[32px]">Fork receipts, real Jupiter and pm-AMM bytes</h2>
+      <p className="mt-3 max-w-[70ch] text-[15.5px] leading-relaxed opacity-75">The deployed program binary run against the real pm-AMM and Metaplex binaries dumped from mainnet and Jupiter's real SOL custody account bytes, in JupiterCustody mode. The custody index is then advanced to land the realized rate in each band, and anyone settles. Reality rung: <b>program on devnet, and on a fork against real Jupiter and pm-AMM bytes.</b></p>
       <Card lift={false} solid className="mt-6 overflow-x-auto">
         <table className="w-full min-w-[720px] text-[14px]"><thead><tr className="label text-left"><th className="pb-3 font-medium">Window</th><th className="font-medium">I_start</th><th className="font-medium">I_end</th><th className="font-medium">Realized</th><th className="font-medium">Band</th><th className="font-medium">Lag</th><th className="font-medium">Settle CU</th><th className="text-right font-medium">Recompute</th></tr></thead>
           <tbody>{facts.data ? facts.data.fork.sweep.map((r) => <ForkRow key={r.window} r={r} />) : <tr><td colSpan={8}><Skeleton h={80} /></td></tr>}</tbody></table>

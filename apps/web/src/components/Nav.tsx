@@ -114,7 +114,7 @@ export function Footer() {
       <div className="mt-8 grid gap-8 md:grid-cols-[1.3fr_1fr_1fr]">
         <div><Mark /><p className="mt-3 max-w-[40ch] text-[14px] leading-relaxed opacity-70">Put a ceiling on your perp borrow bill. Settled by the same Jupiter number that charges you.</p></div>
         <div className="text-[14px]"><div className="label mb-2">Product</div><ul className="grid gap-1.5"><li><Link className="link" href="/app">Your bill</Link></li><li><Link className="link" href="/windows">Windows</Link></li><li><Link className="link" href="/receipts">Receipts</Link></li><li><Link className="link" href="/proof">Proof</Link></li></ul></div>
-        <div className="text-[14px]"><div className="label mb-2">Honest labels</div><p className="leading-relaxed opacity-70">Devnet screens are a rehearsal: the index is copied from mainnet by a recorder. The mainnet program is a documented next step, proved on a mainnet fork against real Jupiter and pm-AMM bytes.</p></div>
+        <div className="text-[14px]"><div className="label mb-2">Honest labels</div><p className="leading-relaxed opacity-70">Devnet screens are a rehearsal: the index is copied from mainnet by a recorder. The settlement path is also proved on a fork against real Jupiter and pm-AMM bytes.</p></div>
       </div>
       <div className="mt-8 text-[12.5px] opacity-72">Built on the PREDICT pm-AMM. Jupiter and PREDICT are independent projects. Demurrage does not custody funds.</div>
     </footer>

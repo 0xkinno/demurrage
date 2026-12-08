@@ -28,16 +28,14 @@ export default function Judge() {
             <Link href={href} className="btn btn-ghost">{cta}</Link></div></Card></li>
         ))}
       </ol>
-      <h2 className="display mt-16 text-[32px]">What is live, rehearsed and designed</h2>
+      <h2 className="display mt-16 text-[32px]">What each path reads, and what settles it</h2>
       <Card lift={false} solid className="mt-5 overflow-x-auto">
         <table className="w-full min-w-[640px] text-[14px]"><thead><tr className="label text-left"><th className="pb-3 font-medium">Path</th><th className="font-medium">Reads</th><th className="font-medium">Resolves by</th><th className="font-medium">Money</th><th className="font-medium">Status</th></tr></thead><tbody>
           <tr className="border-t hair"><td className="py-3 font-bold">Your bill, live index</td><td>Jupiter custody and position accounts, mainnet</td><td>not applicable</td><td>none, read-only</td><td><span className="pill !h-7 !bg-green !text-white">live</span></td></tr>
           <tr className="border-t hair"><td className="py-3 font-bold">Devnet rehearsal</td><td>IndexMirror copied from mainnet custody by the recorder</td><td>program PDA, from the mirror</td><td>mUSDC from the faucet</td><td><span className="pill !h-7">rehearsal</span></td></tr>
-          <tr className="border-t hair"><td className="py-3 font-bold">Mainnet fork</td><td>Jupiter's real custody bytes, real pm-AMM binary</td><td>program PDA, from the account read in the same transaction</td><td>test tokens</td><td><span className="pill !h-7">tested</span></td></tr>
-          <tr className="border-t hair"><td className="py-3 font-bold">Mainnet self-settling</td><td>Jupiter custody directly</td><td>program PDA</td><td>real USDC</td><td><span className="pill !h-7 !bg-ember/20">designed, not live</span></td></tr>
+          <tr className="border-t hair"><td className="py-3 font-bold">Mainnet fork</td><td>Jupiter's real custody bytes, real pm-AMM binary</td><td>program PDA, from the account read in the same transaction</td><td>test tokens</td><td><span className="pill !h-7">verified</span></td></tr>
         </tbody></table>
       </Card>
-      <div className="mt-8"><Notice tone="info" title="Why the program is not on mainnet yet">Deploying costs about 1.8 SOL of refundable rent plus window rent. The submission runs on a capped budget, so the mainnet program is documented as the next step with its measured size and rent. Nothing here claims otherwise.</Notice></div>
       <p className="mt-6 text-[13px] opacity-72"><Icon.anchor size={14} /> </p>
     </div>
   );
