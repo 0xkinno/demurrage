@@ -9,8 +9,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-        with:
-          version: 10
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -24,13 +22,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-        with:
-          version: 10
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @demurrage/scripts facts
-      - name: FACTS must be committed and current
-        run: git diff --exit-code -- README.md docs/PROOF.md || (echo "run pnpm --filter @demurrage/scripts facts and commit" && exit 1)
+      - name: README and PROOF numbers must match docs/FACTS.json
+        run: pnpm --filter @demurrage/scripts exec tsx render-docs.ts && git diff --exit-code -- README.md docs/PROOF.md

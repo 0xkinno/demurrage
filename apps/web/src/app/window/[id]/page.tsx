@@ -4,7 +4,7 @@ import { Suspense, use, useCallback, useEffect, useMemo, useState } from "react"
 import { useSearchParams } from "next/navigation";
 import { PublicKey } from "@solana/web3.js";
 import { bandLabel, bandsFromEdges, planCap, quoteBuy } from "@demurrage/core";
-import { Card, Notice, SectionLabel, Skeleton, Stat, dur, fmtTime, pct, short, useFetch, useNow, usd } from "@/components/ui";
+import { Card, CopyChip, Notice, SectionLabel, Skeleton, Stat, dur, fmtTime, pct, short, useFetch, useNow, usd } from "@/components/ui";
 import { BandBars, RuleCard, Recompute, type Snap } from "@/components/WindowBits";
 import { sendIxs, useActor, useNetwork } from "@/lib/actor";
 import { dem } from "@/lib/chain";
@@ -84,7 +84,7 @@ function Window({ id }: { id: number }) {
     <div className="mx-auto w-[min(1200px,calc(100%-24px))] pt-14">
       <div className="flex flex-wrap items-center gap-3"><Link href="/windows" className="link text-[14px]">Windows</Link><span className="opacity-40">/</span><span className="label">Window {w.id}</span></div>
       <h1 className="display mt-4 text-[clamp(36px,5vw,64px)]">{w.settled ? `Settled at ${pct(w.realizedBps)} a year` : expired ? "Ready to settle" : `Closes in ${dur(left)}`}</h1>
-      <div className="mt-4 flex flex-wrap gap-2.5"><span className="pill"><span className="dot dot-ember" />{REHEARSAL_LABEL}</span><span className="pill num">{fmtTime(w.startTs)} to {fmtTime(w.endTs)}</span><a className="pill link" href={ex.addr(w.group)} target="_blank" rel="noreferrer">pm-AMM group {short(w.group)}</a></div>
+      <div className="mt-4 flex flex-wrap gap-2.5"><span className="pill"><span className="dot dot-ember" />{REHEARSAL_LABEL}</span><span className="pill num">{fmtTime(w.startTs)} to {fmtTime(w.endTs)}</span>{!w.settled ? <span className="pill">Share this cap <CopyChip label="copy link" value={`https://dial.to/?action=solana-action:${encodeURIComponent(`${typeof window !== "undefined" ? window.location.origin : ""}/api/actions/cap?window=${w.id}&leg=${Math.max(0, w.legCount - 1)}&amount=5`)}`} /></span> : null}<a className="pill link" href={ex.addr(w.group)} target="_blank" rel="noreferrer">pm-AMM group {short(w.group)}</a></div>
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[1.15fr_1fr]">
         <div className="grid content-start gap-6">

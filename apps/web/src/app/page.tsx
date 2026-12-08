@@ -17,7 +17,7 @@ function Strip() {
   const sol = idx.data?.indexes.find((i) => i.symbol === "SOL");
   const settled = win.data?.windows.filter((w) => w.settled) ?? [];
   return (
-    <div className="card card-solid mt-10 grid gap-5 sm:grid-cols-3" aria-live="polite">
+    <div className="card card-solid grid gap-5 sm:grid-cols-3" aria-live="polite">
       <div><div className="label flex items-center gap-2"><span className="dot" />SOL borrow rate, per hour</div>
         <div className="display num mt-1 text-[30px]">{sol ? `${(sol.hourlyBps / 100).toFixed(4)}%` : <Skeleton h={34} w={120} />}</div>
         <div className="mt-1 text-[12.5px] opacity-72">{sol ? `${pct(sol.annualBps)} a year, read from Jupiter's custody account` : idx.error ?? ""}</div></div>
@@ -62,19 +62,13 @@ function BandPreview() {
   );
 }
 
-const TINTS = [
-  { bg: "linear-gradient(160deg,#ECE6FB,#E2D9F7)", edge: "rgba(107,46,230,.28)" },
-  { bg: "linear-gradient(160deg,#FFEBDD,#FFDCC4)", edge: "rgba(255,106,31,.34)" },
-  { bg: "linear-gradient(160deg,#DFF3EA,#CBEADB)", edge: "rgba(12,143,102,.32)" },
-];
-
 function Flow() {
   const steps = [["Jupiter custody account", "cumulative_interest_rate, the field that bills every position on the pool.", "read"], ["Demurrage program", "Reads the index twice, divides, picks the band. Holds no funds.", "compute"], ["pm-AMM group", "The program is the pm-AMM authority and resolves the group by CPI.", "resolve"]];
   return (
     <div className="grid gap-3">
       {steps.map(([t, d, k], i) => (
         <div key={t} className="relative">
-          <div className="rounded-2xl border hair bg-white/75 p-4 backdrop-blur"><div className="label">{k}</div><div className="display mt-1 text-[22px]">{t}</div><p className="mt-1 text-[13.5px] leading-relaxed opacity-75">{d}</p></div>
+          <div className="rounded-xl border hair bg-white/80 p-4"><div className="label">{k}</div><div className="display mt-1 text-[22px]">{t}</div><p className="mt-1 text-[13.5px] leading-relaxed opacity-75">{d}</p></div>
           {i < 2 ? <svg className="mx-auto block" width="24" height="26" viewBox="0 0 24 26" aria-hidden><motion.path d="M12 2v18m-6-6 6 7 6-7" stroke="#FF6A1F" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.2 + i * 0.3 }} /></svg> : null}
         </div>
       ))}
@@ -86,52 +80,50 @@ export default function Home() {
   void defaultEdges; void ({} as CurveState);
   const steps = [
     { n: "01", label: "Your bill", h: "The price sits still. Your liquidation price does not.", p: "Jupiter's own support page says it: borrow fees accrue continuously and count against your collateral, so your liquidation price drifts toward the market while the chart is flat. Paste any address and we decode each position from its raw account bytes.", cta: ["/app", "See my own drift"], vis: (
-      <Card solid lift={false} className="!bg-white/80"><div className="label">Model long, entry = 100, liquidation price over 7 days, price flat</div><div className="mt-3"><CreepPreview /></div>
+      <Card solid lift={false}><div className="label">Model long, entry = 100, liquidation price over 7 days, price flat</div><div className="mt-3"><CreepPreview /></div>
         <div className="mt-2 flex gap-5 text-[13px]"><span className="flex items-center gap-2"><i className="h-[3px] w-5 rounded bg-violet" />at today's SOL rate</span><span className="flex items-center gap-2"><i className="h-0 w-5 border-t-2 border-dashed border-ember" />at four times the rate</span></div>
         <p className="mt-3 text-[12.5px] opacity-72">Illustration on a model position (10x, collateral 10% of size). The rate is read live from Jupiter. Your real positions are on Your bill.</p></Card>) },
-    { n: "02", label: "Cap it", h: "One market, four honest bands.", p: "A window is a pm-AMM group market. Each leg is a band of the annual borrow rate and the leg prices always sum to one. You buy the bands above your ceiling, in one signature. The payout steps up with the rate, which is the shape of an interest rate cap.", cta: ["/windows", "Open a window"], vis: <Card solid lift={false} className="!bg-white/80"><div className="label mb-3">Band ticket</div><BandPreview /></Card> },
+    { n: "02", label: "Cap it", h: "One market, four honest bands.", p: "A window is a pm-AMM group market. Each leg is a band of the annual borrow rate and the leg prices always sum to one. You buy the bands above your ceiling, in one signature. The payout steps up with the rate, which is the shape of an interest rate cap.", cta: ["/windows", "Open a window"], vis: <Card solid lift={false}><div className="label mb-3">Band ticket</div><BandPreview /></Card> },
     { n: "03", label: "Settles itself", h: "The account that bills you also settles you.", p: "The bill is size × (I_end − I_start) ÷ 1e9 and the settlement rate is the same subtraction. That is why the gap between what pays and what hurts is zero by construction. When the window ends, anyone presses Settle. Nobody decides who won.", cta: ["/judge", "Watch it settle"], vis: <Flow /> },
   ];
   return (
     <div className="relative">
-      <section className="relative -mt-[76px]">
-        <div className="relative h-[420px] overflow-hidden sm:h-[680px] lg:h-[820px]">
-          <Harbour className="absolute inset-0 h-full w-full" />
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-paper to-transparent" />
-          <div className="absolute left-0 right-0 top-[118px] mx-auto w-[min(1200px,calc(100%-24px))]">
-            <motion.div initial="hidden" animate="show" variants={fadeUp} transition={{ duration: 0.6 }} className="pill !bg-paper/85 backdrop-blur"><span className="dot dot-ember" />Jupiter perps · PREDICT pm-AMM · Solana</motion.div>
-          </div>
-        </div>
-        <div className="relative z-10 mx-auto -mt-[64px] w-[min(1200px,calc(100%-24px))] sm:-mt-[160px]">
-          <motion.div initial="hidden" animate="show" variants={fadeUp} transition={{ duration: 0.8, delay: 0.1 }}
-            className="card card-solid !rounded-[28px] !p-6 backdrop-blur-md sm:!p-9" style={{ background: "color-mix(in srgb, var(--color-paper) 93%, white)", borderStyle: "dashed", borderWidth: 1.5, boxShadow: "0 40px 80px -48px rgba(40,20,110,.5)" }}>
-            <div className="grid items-end gap-8 lg:grid-cols-[1.25fr_1fr]">
-              <div>
-                <h1 className="display text-[clamp(44px,6.6vw,86px)]">Put a ceiling on your <span className="relative inline-block">borrow bill.<svg aria-hidden className="absolute -bottom-2 left-0 w-full" height="10" viewBox="0 0 300 10" preserveAspectRatio="none"><motion.path d="M2 6 Q40 1 80 6 T160 6 T240 6 T298 5" stroke="#FF6A1F" strokeWidth="3.5" fill="none" strokeLinecap="round" strokeDasharray="1 9" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.2, delay: 1.1 }} /></svg></span></h1>
-              </div>
-              <div>
-                <p className="max-w-[48ch] text-[17px] leading-relaxed opacity-80">Every hour you hold a perp on Jupiter you pay a borrow fee nobody can predict, and it comes out of your collateral. Demurrage caps it. The market that pays you settles itself from the exact Jupiter number that charged you.</p>
-                <div className="mt-6 flex flex-wrap gap-3"><Link href="/app" className="btn btn-primary">Check my bill</Link><Link href="/judge" className="btn btn-ghost">Watch a window settle</Link></div>
-              </div>
+      <section className="relative -mt-[76px] text-paper">
+        <div className="relative flex flex-col bg-[#0B0720] sm:block sm:h-[min(100svh,940px)] sm:min-h-[760px]">
+          <div className="relative z-10 order-1 mx-auto w-[min(1200px,calc(100%-24px))] pt-[116px] sm:pt-[128px]">
+            <motion.div initial="hidden" animate="show" variants={fadeUp} transition={{ duration: 0.6 }} className="inline-flex h-8 items-center gap-2 rounded-full border border-paper/20 bg-paper/10 px-3.5 text-[12.5px] font-medium backdrop-blur"><span className="dot dot-ember" />Jupiter perps · PREDICT pm-AMM · Solana</motion.div>
+            <div className="mt-5 grid items-end gap-6 lg:grid-cols-[1.35fr_1fr]">
+              <motion.h1 initial="hidden" animate="show" variants={fadeUp} transition={{ duration: 0.8, delay: 0.08 }} className="display text-[clamp(44px,6.4vw,88px)] text-white">
+                Put a ceiling on your <span className="relative inline-block text-[#FFB27A]">borrow bill.<svg aria-hidden className="absolute -bottom-2 left-0 w-full" height="10" viewBox="0 0 300 10" preserveAspectRatio="none"><motion.path d="M2 6 Q40 1 80 6 T160 6 T240 6 T298 5" stroke="#FF6A1F" strokeWidth="3.5" fill="none" strokeLinecap="round" strokeDasharray="1 9" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.2, delay: 1.1 }} /></svg></span>
+              </motion.h1>
+              <motion.div initial="hidden" animate="show" variants={fadeUp} transition={{ duration: 0.8, delay: 0.18 }}>
+                <p className="max-w-[46ch] text-[16.5px] leading-relaxed text-paper/80">Every hour you hold a perp on Jupiter you pay a borrow fee nobody can predict, and it comes out of your collateral. Demurrage caps it. The market that pays you settles itself from the exact Jupiter number that charged you.</p>
+                <div className="mt-6 flex flex-wrap gap-3"><Link href="/app" className="btn btn-ember">Check my bill</Link><Link href="/judge" className="btn !border-paper/30 !text-paper hover:!bg-paper/10">Watch a window settle</Link></div>
+              </motion.div>
             </div>
-          </motion.div>
-          <Strip />
+          </div>
+          <div className="relative order-2 -mt-[150px] h-[440px] sm:absolute sm:inset-0 sm:mt-0 sm:h-full"><Harbour className="absolute inset-0 h-full w-full" /></div>
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-32 bg-gradient-to-t from-paper to-transparent" />
         </div>
+        <div className="relative z-10 mx-auto -mt-16 w-[min(1200px,calc(100%-24px))] text-ink"><Strip /></div>
       </section>
 
       <section id="how" className="mx-auto mt-28 w-[min(1200px,calc(100%-24px))] scroll-mt-24">
         <div className="flex flex-wrap items-end justify-between gap-4"><div><SectionLabel n="00">How it works</SectionLabel><h2 className="display mt-4 max-w-[16ch] text-[clamp(34px,4.6vw,56px)]">Read it. Cap it. Let it settle.</h2></div>
           <p className="max-w-[42ch] text-[15.5px] leading-relaxed opacity-75">Three moves, one number. The index that bills your position is the index that pays your cap.</p></div>
-        <div className="mt-10 grid gap-6 pb-6">
-          {steps.map((s, i) => (
-            <motion.article key={s.n} initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.7 }}
-              className="relative grid items-center gap-8 overflow-hidden rounded-[30px] p-6 sm:p-10 lg:sticky lg:grid-cols-[1fr_1.05fr]" style={{ top: 92 + i * 22, background: TINTS[i].bg, border: `1.5px dashed ${TINTS[i].edge}`, boxShadow: "0 30px 60px -44px rgba(30,16,80,.45)" }}>
-              <div className="relative z-10"><div className="label">{s.n} · {s.label}</div><h3 className="display mt-4 text-[clamp(30px,3.8vw,46px)]">{s.h}</h3><p className="mt-4 max-w-[50ch] text-[16px] leading-relaxed opacity-80">{s.p}</p><Link href={s.cta[0]} className="btn btn-ghost mt-6">{s.cta[1]}</Link></div>
-              <div className="relative z-10">{s.vis}</div>
-              <span aria-hidden className="display pointer-events-none absolute -bottom-10 -right-2 text-[220px] leading-none opacity-[0.05]">{s.n}</span>
-            </motion.article>
+        <ol className="mt-12 border-t border-ink/20">
+          {steps.map((s) => (
+            <motion.li key={s.n} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.7 }}
+              className="grid gap-8 border-b border-ink/20 py-12 lg:grid-cols-[150px_1fr_1.1fr] lg:gap-12">
+              <div className="self-start lg:sticky lg:top-28">
+                <div aria-hidden className="display num text-[clamp(84px,9vw,128px)] leading-[0.85]" style={{ WebkitTextStroke: "1.5px #16121F", color: "transparent" }}>{s.n}</div>
+                <div className="label mt-3">{s.label}</div>
+              </div>
+              <div><h3 className="display text-[clamp(30px,3.6vw,44px)]">{s.h}</h3><p className="mt-4 max-w-[50ch] text-[16px] leading-relaxed opacity-80">{s.p}</p><Link href={s.cta[0]} className="btn btn-ghost mt-6">{s.cta[1]}</Link></div>
+              <div>{s.vis}</div>
+            </motion.li>
           ))}
-        </div>
+        </ol>
       </section>
 
       <section className="mx-auto mt-24 grid w-[min(1200px,calc(100%-24px))] gap-10 lg:grid-cols-[1fr_1fr]">
