@@ -33,7 +33,7 @@ export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export async function send(c: Connection, ixs: TransactionInstruction[], signers: Keypair[], cu = 400_000) {
   const tx = new Transaction().add(ComputeBudgetProgram.setComputeUnitLimit({ units: cu }), ...ixs);
-  return sendAndConfirmTransaction(c, tx, signers, { commitment: "confirmed" });
+  return Promise.race([sendAndConfirmTransaction(c, tx, signers, { commitment: "confirmed" }), new Promise<string>((_, rej) => setTimeout(() => rej(new Error("send timed out after 60s")), 60_000))]);
 }
 
 /** Read the live mainnet custody and shape it as a mirror update. The source signature is the latest transaction that touched the custody. */
