@@ -7,11 +7,11 @@ interface Facts {
   fork: { settlements: number; bandsCovered: number; maxQuoteErrorBps: number; computeUnits: { open_window: number; add_leg: number[]; settle: number }; txBytes: { open_window: { bytes: number }; add_leg: { bytes: number }; settle: { bytes: number } };
     refusals: { case: string; err: string | null; note?: string }[]; resolver: { authorityPda: string; authorityIsOnCurve: boolean; settles: number; settlesSignedByAuthority: number }; quoteCheck: { usdcIn: number; actual: number; quote: number; errBps: number }[] };
   golden?: { positions: number; maxAbsDiffMicroUsd: number; rows: { size: number; ours: number; theirs: number; diffMicroUsd: number }[] };
-  indexRecorder?: { samples: number; updatesObserved: number; gapSeconds: { min: number; median: number; max: number } };
+  indexRecorder?: { readings: number; updatesObserved: number; gapSeconds: { min: number; median: number; max: number } };
   devnet: { deployed: boolean | string; windows?: number; settlements_total?: number; settlements_recomputed_match?: number; resolver_keys?: number };
 }
 
-const Row = ({ k, v, note }: { k: string; v: React.ReactNode; note?: string }) => <div className="flex items-baseline justify-between gap-4 border-t hair py-3"><div><div className="text-[15px] font-medium">{k}</div>{note ? <div className="text-[12.5px] opacity-60">{note}</div> : null}</div><div className="display num text-[26px]">{v}</div></div>;
+const Row = ({ k, v, note }: { k: string; v: React.ReactNode; note?: string }) => <div className="flex items-baseline justify-between gap-4 border-t hair py-3"><div><div className="text-[15px] font-medium">{k}</div>{note ? <div className="text-[12.5px] opacity-72">{note}</div> : null}</div><div className="display num text-[26px]">{v}</div></div>;
 
 export default function Proof() {
   const { data: f, error } = useFetch<Facts>("/data/facts.json");
@@ -45,7 +45,7 @@ export default function Proof() {
             <p className="mt-3 text-[14.5px] leading-relaxed opacity-80"><span className="mono">initialize_group_market</span>, <span className="mono">initialize_market</span> and <span className="mono">attach_leg_to_group</span> by CPI from the program's PDA. <span className="mono">resolve_group</span> by CPI from settle. <span className="mono">resolve_group_leg</span> by cascade. Traders call <span className="mono">swap</span> and <span className="mono">claim_winnings</span>; liquidity writers call <span className="mono">deposit_liquidity</span> and <span className="mono">claim_lp_residuals</span> from their own wallets.</p></Card>
         </div>
       )}
-      <p className="mt-6 text-[12.5px] opacity-55">{usd(0)} of user funds are held by the program. Maximum loss for a trader is the premium paid.</p>
+      <p className="mt-6 text-[12.5px] opacity-72">{usd(0)} of user funds are held by the program. Maximum loss for a trader is the premium paid.</p>
     </div>
   );
 }

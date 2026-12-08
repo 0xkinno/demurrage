@@ -1,6 +1,6 @@
 /**
  * Generates docs/FACTS.json. Every headline number in the README, the UI and the submission comes from here.
- * Inputs: data/fork-results.json (fork suite), data/golden_probe.json (live positions vs Jupiter), data/sol_custody_samples.jsonl (index recorder),
+ * Inputs: data/fork-results.json (fork suite), data/golden_probe.json (live positions vs Jupiter), data/sol_custody_readings.jsonl (index recorder),
  * and, when the devnet program is deployed, the chain itself (windows, settlements, recompute, resolver keys).
  */
 import { readFileSync, writeFileSync, existsSync, statSync, mkdirSync, copyFileSync } from "node:fs";
@@ -17,7 +17,7 @@ const sh = (c: string) => execSync(c, { cwd: ROOT, encoding: "utf8" }).trim();
 
 const fork = rd<any>("data/fork-results.json");
 const golden = rd<[string, number, number, number][]>("data/golden_probe.json");
-const samples = lines("data/sol_custody_samples.jsonl").filter((s) => !s.err);
+const readings = lines("data/sol_custody_readings.jsonl").filter((s) => !s.err);
 
 const facts: Record<string, unknown> = { generatedAt: new Date().toISOString(), generator: "scripts/facts.ts" };
 facts.build = { firstCommit: sh("git log --reverse --format=%cI | head -1"), commits: Number(sh("git rev-list --count HEAD")), authors: sh("git log --format=%an | sort -u").split("\n") };
@@ -45,10 +45,10 @@ if (golden?.length) {
   const diffs = golden.map(([, size, ours, theirs]) => ({ size, ours, theirs, diffMicroUsd: ours - theirs }));
   facts.golden = { positions: golden.length, maxAbsDiffMicroUsd: Math.max(...diffs.map((d) => Math.abs(d.diffMicroUsd))), maxDiffUsdOfSize: Math.max(...diffs.map((d) => Math.abs(d.diffMicroUsd) / 1e6 / d.size)), rows: diffs, source: "Jupiter perps API borrowFees vs size x (index_now - snapshot) / 1e9" };
 }
-if (samples.length > 2) {
-  const upd = samples.filter((s, i) => i === 0 || s.last_update !== samples[i - 1].last_update).map((s) => s.last_update);
+if (readings.length > 2) {
+  const upd = readings.filter((s, i) => i === 0 || s.last_update !== readings[i - 1].last_update).map((s) => s.last_update);
   const gaps = upd.slice(1).map((v, i) => v - upd[i]).sort((a, b) => a - b);
-  facts.indexRecorder = { custody: "SOL", samples: samples.length, updatesObserved: upd.length, gapSeconds: { min: gaps[0], median: gaps[Math.floor(gaps.length / 2)], max: gaps[gaps.length - 1] } };
+  facts.indexRecorder = { custody: "SOL", readings: readings.length, updatesObserved: upd.length, gapSeconds: { min: gaps[0], median: gaps[Math.floor(gaps.length / 2)], max: gaps[gaps.length - 1] } };
 }
 
 // ---- chain: devnet program, derived counters (never typed by hand)

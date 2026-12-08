@@ -38,7 +38,7 @@ export default function Judge() {
         </tbody></table>
       </Card>
       <div className="mt-8"><Notice tone="info" title="Why the program is not on mainnet yet">Deploying costs about 1.8 SOL of refundable rent plus window rent. The submission runs on a capped budget, so the mainnet program is documented as the next step with its measured size and rent. Nothing here claims otherwise.</Notice></div>
-      <p className="mt-6 text-[13px] opacity-60"><Icon.anchor size={14} /> </p>
+      <p className="mt-6 text-[13px] opacity-72"><Icon.anchor size={14} /> </p>
     </div>
   );
 }

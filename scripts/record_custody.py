@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sample a Jupiter custody account and append decoded fields to a JSONL file (probe Q3)."""
+"""Reading a Jupiter custody account and append decoded fields to a JSONL file (probe Q3)."""
 import json, sys, time, base64, struct, urllib.request
 CUSTODY = sys.argv[1]; OUT = sys.argv[2]; N = int(sys.argv[3]); GAP = float(sys.argv[4])
 RPC = "https://api.mainnet-beta.solana.com"

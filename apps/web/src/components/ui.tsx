@@ -26,8 +26,8 @@ export function Stat({ label, value, sub, accent = false }: { label: string; val
   return (
     <div>
       <div className="label">{label}</div>
-      <div className={`display num mt-1 text-[34px] leading-none ${accent ? "text-ember" : ""}`}>{value}</div>
-      {sub ? <div className="mt-1.5 text-[13px] opacity-65">{sub}</div> : null}
+      <div className={`display num mt-1 text-[34px] leading-none ${accent ? "text-emberink" : ""}`}>{value}</div>
+      {sub ? <div className="mt-1.5 text-[13px] opacity-72">{sub}</div> : null}
     </div>
   );
 }
@@ -51,7 +51,7 @@ export function Skeleton({ h = 20, w = "100%" }: { h?: number; w?: number | stri
 }
 
 export function Notice({ tone = "info", title, children }: { tone?: "info" | "warn" | "ok" | "error"; title: string; children?: ReactNode }) {
-  const c = { info: "var(--color-violet)", warn: "var(--color-ember)", ok: "var(--color-green)", error: "#C0262D" }[tone];
+  const c = { info: "var(--color-violet)", warn: "var(--color-emberink)", ok: "var(--color-green)", error: "#C0262D" }[tone];
   return (
     <div role={tone === "error" ? "alert" : "status"} className="rounded-2xl p-4" style={{ background: `color-mix(in srgb, ${c} 9%, white)`, border: `1px solid color-mix(in srgb, ${c} 30%, transparent)` }}>
       <div className="font-bold" style={{ color: c }}>{title}</div>

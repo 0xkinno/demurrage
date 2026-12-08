@@ -20,13 +20,13 @@ function Strip() {
     <div className="card card-solid mt-10 grid gap-5 sm:grid-cols-3" aria-live="polite">
       <div><div className="label flex items-center gap-2"><span className="dot" />SOL borrow rate, per hour</div>
         <div className="display num mt-1 text-[30px]">{sol ? `${(sol.hourlyBps / 100).toFixed(4)}%` : <Skeleton h={34} w={120} />}</div>
-        <div className="mt-1 text-[12.5px] opacity-65">{sol ? `${pct(sol.annualBps)} a year, read from Jupiter's custody account` : idx.error ?? ""}</div></div>
+        <div className="mt-1 text-[12.5px] opacity-72">{sol ? `${pct(sol.annualBps)} a year, read from Jupiter's custody account` : idx.error ?? ""}</div></div>
       <div><div className="label">JLP utilization (SOL)</div>
         <div className="display num mt-1 text-[30px]">{sol ? `${(sol.utilization * 100).toFixed(2)}%` : <Skeleton h={34} w={120} />}</div>
-        <div className="mt-1 text-[12.5px] opacity-65">{sol ? `Rate climbs above ${(sol.curve.targetUtil * 100).toFixed(0)}% utilization` : ""}</div></div>
+        <div className="mt-1 text-[12.5px] opacity-72">{sol ? `Rate climbs above ${(sol.curve.targetUtil * 100).toFixed(0)}% utilization` : ""}</div></div>
       <div><div className="label">Last settlement</div>
-        <div className="display mt-1 text-[30px]">{settled.length ? <span className="text-green">MATCH</span> : win.data ? <span className="opacity-60">None yet</span> : <Skeleton h={34} w={120} />}</div>
-        <div className="mt-1 text-[12.5px] opacity-65">{settled.length ? `Window ${settled[0].id}, recomputed in your browser` : win.data?.deployed ? "Devnet rehearsal windows settle here" : "Devnet program not deployed yet. Fork receipts are on Receipts."}</div></div>
+        <div className="display mt-1 text-[30px]">{settled.length ? <span className="text-green">MATCH</span> : win.data ? <span className="opacity-72">None yet</span> : <Skeleton h={34} w={120} />}</div>
+        <div className="mt-1 text-[12.5px] opacity-72">{settled.length ? `Window ${settled[0].id}, recomputed in your browser` : win.data?.deployed ? "Devnet rehearsal windows settle here" : "Devnet program not deployed yet. Fork receipts are on Receipts."}</div></div>
     </div>
   );
 }
@@ -57,7 +57,7 @@ function BandPreview() {
           <span className={`pill !h-7 ${b.lo >= 2500 ? "!bg-ember/15" : ""}`}>{b.lo >= 2500 ? "cap pays" : "no payout"}</span>
         </div>
       ))}
-      <p className="text-[12.5px] opacity-60">Preview with sample edges. Real windows set their edges from the live rate.</p>
+      <p className="text-[12.5px] opacity-72">Preview with illustrative edges. Real windows set their edges from the live rate.</p>
     </div>
   );
 }
@@ -108,7 +108,7 @@ export default function Home() {
           <div className="flex items-center justify-between"><div className="label">Model long, entry = 100, liquidation price over 7 days, price flat</div></div>
           <div className="mt-3"><CreepPreview /></div>
           <div className="mt-2 flex gap-5 text-[13px]"><span className="flex items-center gap-2"><i className="h-[3px] w-5 rounded bg-violet" />at today's SOL rate</span><span className="flex items-center gap-2"><i className="h-[3px] w-5 rounded border-t-2 border-dashed border-ember" />at four times the rate</span></div>
-          <p className="mt-3 text-[12.5px] opacity-60">Illustration on a model position (10x, collateral 10% of size). The rate is read live from Jupiter. Your real positions are on Your bill.</p>
+          <p className="mt-3 text-[12.5px] opacity-72">Illustration on a model position (10x, collateral 10% of size). The rate is read live from Jupiter. Your real positions are on Your bill.</p>
         </Card>
       </section>
 
@@ -143,10 +143,10 @@ export default function Home() {
           <Link href="/windows" className="btn btn-ghost mt-7">Write caps</Link>
         </div>
         <Card><div className="label">Where the money goes</div><ul className="mt-4 grid gap-3 text-[15px]">
-          <li className="flex justify-between gap-4 border-b hair pb-3"><span>Trader buys band tokens</span><span className="opacity-60">pm-AMM swap, 2% fee</span></li>
-          <li className="flex justify-between gap-4 border-b hair pb-3"><span>Seller deposits liquidity</span><span className="opacity-60">pm-AMM deposit_liquidity</span></li>
-          <li className="flex justify-between gap-4 border-b hair pb-3"><span>Winning band redeems 1 for 1</span><span className="opacity-60">pm-AMM claim_winnings</span></li>
-          <li className="flex justify-between gap-4"><span>Demurrage program</span><span className="opacity-60">moves no user funds</span></li></ul></Card>
+          <li className="flex justify-between gap-4 border-b hair pb-3"><span>Trader buys band tokens</span><span className="opacity-72">pm-AMM swap, 2% fee</span></li>
+          <li className="flex justify-between gap-4 border-b hair pb-3"><span>Seller deposits liquidity</span><span className="opacity-72">pm-AMM deposit_liquidity</span></li>
+          <li className="flex justify-between gap-4 border-b hair pb-3"><span>Winning band redeems 1 for 1</span><span className="opacity-72">pm-AMM claim_winnings</span></li>
+          <li className="flex justify-between gap-4"><span>Demurrage program</span><span className="opacity-72">moves no user funds</span></li></ul></Card>
       </section>
 
       <section className="mx-auto mt-28 w-[min(1200px,calc(100%-24px))]">

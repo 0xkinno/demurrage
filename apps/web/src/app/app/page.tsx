@@ -28,7 +28,7 @@ function PositionCard({ p }: { p: Pos }) {
           <span className="pill">bills in {p.collateralCustody}</span></div>
         <div className="mt-6 grid grid-cols-2 gap-6">
           <Stat label="Size" value={usd(p.sizeUsd, 0)} sub={`collateral ${usd(p.collateralUsd, 2)}`} />
-          <Stat label="Borrow fee paid" value={usd(p.borrowFeeUsd.ours, 4)} sub={<span className={match ? "text-green" : "text-ember"}>{match ? "MATCH" : "differs"} Jupiter shows {usd(p.borrowFeeUsd.jupiter, 4)}</span>} accent />
+          <Stat label="Borrow fee paid" value={usd(p.borrowFeeUsd.ours, 4)} sub={<span className={match ? "text-green" : "text-emberink"}>{match ? "MATCH" : "differs"} Jupiter shows {usd(p.borrowFeeUsd.jupiter, 4)}</span>} accent />
           <Stat label="Rate now" value={`${(p.hourlyBps / 100).toFixed(4)}%`} sub={`per hour · ${pct(p.annualBps)} a year`} />
           <Stat label="Next 7 days" value={usd(p.projected.d7, 2)} sub={`${usd(p.projected.h24, 2)} in 24 h at today's rate`} />
         </div>
@@ -41,7 +41,7 @@ function PositionCard({ p }: { p: Pos }) {
         <div className="label">Liquidation price over 7 days, mark flat at {p.mark.toFixed(2)}</div>
         <div className="mt-3"><LineChart series={series} height={250} ariaLabel={`Liquidation price drifting over seven days for the ${p.market} ${p.side}`} /></div>
         <div className="mt-2 flex gap-5 text-[13px]"><span className="flex items-center gap-2"><i className="h-[3px] w-5 rounded bg-violet" />liquidation price</span><span className="flex items-center gap-2"><i className="h-0 w-5 border-t-2 border-dashed border-ember" />mark</span></div>
-        <p className="mt-3 text-[12.5px] opacity-60">Own estimate: {p.liquidation.estimate.toFixed(2)} (500x maximum leverage assumed) versus Jupiter {p.liquidation.jupiter.toFixed(2)}. The borrow fee is exact, the liquidation price is an estimate.</p>
+        <p className="mt-3 text-[12.5px] opacity-72">Own estimate: {p.liquidation.estimate.toFixed(2)} (500x maximum leverage assumed) versus Jupiter {p.liquidation.jupiter.toFixed(2)}. The borrow fee is exact, the liquidation price is an estimate.</p>
       </div>
     </Card>
   );

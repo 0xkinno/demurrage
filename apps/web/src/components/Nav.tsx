@@ -15,7 +15,7 @@ function Mark() {
   return (
     <span className="flex items-center gap-2.5">
       <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden><rect width="28" height="28" rx="9" fill="#16121F" /><path d="M6 8h16" stroke="#FF6A1F" strokeWidth="2" strokeLinecap="round" strokeDasharray="1 4" /><path d="M6 21c5 0 6-5 9-8s5-3 7-3" stroke="#fff" strokeWidth="2" strokeLinecap="round" fill="none" /><circle cx="22" cy="10" r="2" fill="#6B2EE6" /></svg>
-      <span className="display text-[22px] tracking-tight">Demurrage</span>
+      <span className="display hidden text-[22px] tracking-tight min-[480px]:inline">Demurrage</span>
     </span>
   );
 }
@@ -71,7 +71,7 @@ export function WalletPicker() {
             </button>
           ))}
           <button className="btn btn-primary" onClick={() => { actor.useTestWallet(); setOpen(false); }}>One-tap test wallet (devnet)</button>
-          <p className="text-[12.5px] leading-relaxed opacity-65">The test wallet is created in this browser for the devnet rehearsal. It never holds real funds. Mainnet screens are read-only and need no wallet.</p>
+          <p className="text-[12.5px] leading-relaxed opacity-72">The test wallet is created in this browser for the devnet rehearsal. It never holds real funds. Mainnet screens are read-only and need no wallet.</p>
         </div>
       </div>
     </div>
@@ -83,16 +83,16 @@ export function Nav() {
   return (
     <>
       <header className="sticky top-3 z-50 mx-auto w-[min(1200px,calc(100%-24px))]">
-        <nav aria-label="Primary" className="flex h-[60px] items-center justify-between gap-3 rounded-[14px] border hair bg-paper/80 px-4 backdrop-blur-xl" style={{ boxShadow: "0 1px 0 rgba(255,255,255,.7) inset, 0 12px 30px -24px rgba(22,18,31,.5)" }}>
+        <nav aria-label="Primary" className="flex h-[60px] items-center justify-between gap-2 rounded-[14px] border hair bg-paper/80 px-3 sm:px-4 backdrop-blur-xl" style={{ boxShadow: "0 1px 0 rgba(255,255,255,.7) inset, 0 12px 30px -24px rgba(22,18,31,.5)" }}>
           <Link href="/" aria-label="Demurrage home"><Mark /></Link>
           <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex">
             {LINKS.map(([h, l]) => { const on = h !== "/#how" && path?.startsWith(h); return (
               <li key={h}><Link href={h} className={`rounded-xl px-3.5 py-2 text-[14.5px] font-medium transition-colors hover:bg-mist ${on ? "bg-mist" : ""}`}>{l}</Link></li>); })}
           </ul>
-          <div className="flex items-center gap-2">
-            <div className="pill" role="group" aria-label="Network">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+            <div className="pill !px-1.5 !text-[11px] sm:!text-[12px]" role="group" aria-label="Network">
               <button className={`rounded-full px-2 py-0.5 ${cluster === "mainnet" ? "bg-ink text-paper" : ""}`} onClick={() => setCluster("mainnet")} aria-pressed={cluster === "mainnet"}>Mainnet</button>
-              <button className={`rounded-full px-2 py-0.5 ${cluster === "devnet" ? "bg-ink text-paper" : ""}`} onClick={() => setCluster("devnet")} aria-pressed={cluster === "devnet"}>Devnet rehearsal</button>
+              <button className={`rounded-full px-2 py-0.5 ${cluster === "devnet" ? "bg-ink text-paper" : ""}`} onClick={() => setCluster("devnet")} aria-pressed={cluster === "devnet"}><span className="sm:hidden">Devnet</span><span className="hidden sm:inline">Devnet rehearsal</span></button>
             </div>
             <WalletCapsule />
           </div>
@@ -116,7 +116,7 @@ export function Footer() {
         <div className="text-[14px]"><div className="label mb-2">Product</div><ul className="grid gap-1.5"><li><Link className="link" href="/app">Your bill</Link></li><li><Link className="link" href="/windows">Windows</Link></li><li><Link className="link" href="/receipts">Receipts</Link></li><li><Link className="link" href="/proof">Proof</Link></li></ul></div>
         <div className="text-[14px]"><div className="label mb-2">Honest labels</div><p className="leading-relaxed opacity-70">Devnet screens are a rehearsal: the index is copied from mainnet by a recorder. The mainnet program is a documented next step, proved on a mainnet fork against real Jupiter and pm-AMM bytes.</p></div>
       </div>
-      <div className="mt-8 text-[12.5px] opacity-55">Built on the PREDICT pm-AMM. Jupiter and PREDICT are independent projects. Demurrage does not custody funds.</div>
+      <div className="mt-8 text-[12.5px] opacity-72">Built on the PREDICT pm-AMM. Jupiter and PREDICT are independent projects. Demurrage does not custody funds.</div>
     </footer>
   );
 }
