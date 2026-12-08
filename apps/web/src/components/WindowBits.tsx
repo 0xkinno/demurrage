@@ -10,7 +10,7 @@ export function BandBars({ w, highlight }: { w: WindowView; highlight?: number |
   return (
     <ul className="grid gap-2" aria-label="Band prices">
       {bands.map((b) => {
-        const price = w.legs[b.index]?.priceYes ?? 0; const won = w.settled && w.winningLeg === b.index; const hl = highlight === b.index;
+        const won = w.settled && w.winningLeg === b.index; const price = w.settled ? (won ? 1 : 0) : (w.legs[b.index]?.priceYes ?? 0); const hl = highlight === b.index;
         return (
           <li key={b.index} className={`rounded-2xl border px-4 py-3 ${won ? "border-green/50 bg-green/10" : hl ? "border-violet/40 bg-violet/5" : "hair bg-white/70"}`}>
             <div className="flex items-center justify-between gap-3">

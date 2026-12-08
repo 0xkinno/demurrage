@@ -85,7 +85,7 @@ export function Nav() {
       <header className="sticky top-3 z-50 mx-auto w-[min(1200px,calc(100%-24px))]">
         <nav aria-label="Primary" className="flex h-[60px] items-center justify-between gap-2 rounded-[14px] border hair bg-paper/80 px-3 sm:px-4 backdrop-blur-xl" style={{ boxShadow: "0 1px 0 rgba(255,255,255,.7) inset, 0 12px 30px -24px rgba(22,18,31,.5)" }}>
           <Link href="/" aria-label="Demurrage home"><Mark /></Link>
-          <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex">
+          <ul className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex">
             {LINKS.map(([h, l]) => { const on = h !== "/#how" && path?.startsWith(h); return (
               <li key={h}><Link href={h} className={`rounded-xl px-3.5 py-2 text-[14.5px] font-medium transition-colors hover:bg-mist ${on ? "bg-mist" : ""}`}>{l}</Link></li>); })}
           </ul>

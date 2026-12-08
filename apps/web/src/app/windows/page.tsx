@@ -35,7 +35,7 @@ function List() {
               <Card className="h-full">
                 <div className="flex items-start justify-between gap-3"><div><div className="label">Window {w.id} · SOL borrow rate</div><div className="display mt-1 text-[28px]">{w.settled ? `Settled at ${pct(w.realizedBps)}` : left > 0 ? `Closes in ${dur(left)}` : "Ready to settle"}</div></div>
                   <span className={`pill !font-bold ${w.settled ? "!bg-green !text-white" : left > 0 ? "" : "!bg-ember !text-ink"}`}>{w.settled ? "settled" : left > 0 ? "open" : "settle now"}</span></div>
-                <div className="mt-4 grid gap-1.5">{bands.map((b) => <div key={b.index} className="flex items-center gap-3 text-[13.5px]"><span className="label w-7">B{b.index}</span><span className="flex-1 truncate num">{bandLabel(b)}</span><span className="num font-bold">{((w.legs[b.index]?.priceYes ?? 0) * 100).toFixed(0)}%</span></div>)}</div>
+                <div className="mt-4 grid gap-1.5">{bands.map((b) => <div key={b.index} className="flex items-center gap-3 text-[13.5px]"><span className="label w-7">B{b.index}</span><span className="flex-1 truncate num">{bandLabel(b)}</span><span className="num font-bold">{((w.settled ? (w.winningLeg === b.index ? 1 : 0) : (w.legs[b.index]?.priceYes ?? 0)) * 100).toFixed(0)}%</span></div>)}</div>
                 <div className="mt-4 text-[12.5px] opacity-72 num">{fmtTime(w.startTs)} to {fmtTime(w.endTs)}</div>
               </Card>
             </Link>
