@@ -85,8 +85,8 @@ export function Harbour({ className = "" }: { className?: string }) {
       {/* the ceiling drops once */}
       <motion.g initial={{ y: reduce ? 0 : -150, opacity: reduce ? 1 : 0 }} animate={{ y: 0, opacity: 1 }} transition={reduce ? { duration: 0 } : { ...once, delay: 0.2 }}>
         <rect x="0" y="199" width="1600" height="34" fill="url(#h-sun)" opacity=".35" />
-        <line x1="0" y1="215" x2="1600" y2="215" stroke="#FF6A1F" strokeOpacity=".5" strokeWidth="1.5" />
-        <g transform="translate(120 200)"><rect width="118" height="30" rx="15" fill={NIGHT} stroke="#FF6A1F" strokeOpacity=".6" /><text x="59" y="20" textAnchor="middle" fill="#FF6A1F" fontFamily="IBM Plex Mono" fontWeight="500" fontSize="12.5" letterSpacing="2">CEILING</text></g>
+        <line x1="0" y1="347" x2="1600" y2="347" stroke="#FF6A1F" strokeOpacity=".5" strokeWidth="1.5" />
+        <g transform="translate(70 332)"><rect width="118" height="30" rx="15" fill={NIGHT} stroke="#FF6A1F" strokeOpacity=".6" /><text x="59" y="20" textAnchor="middle" fill="#FF6A1F" fontFamily="IBM Plex Mono" fontWeight="500" fontSize="12.5" letterSpacing="2">CEILING</text></g>
       </motion.g>
 
       {/* mid layer: quay, gantry crane, hourglass */}
@@ -94,12 +94,12 @@ export function Harbour({ className = "" }: { className?: string }) {
         <g transform="translate(-80 0)"><path d="M1090 566 h560 v70 h-560 z" fill="#1B0E42" stroke="#8B5CF6" strokeOpacity=".5" strokeWidth="1.6" />
         <path d="M1090 566 l30 -20 h530 v20 z" fill="#2A1664" stroke="#8B5CF6" strokeOpacity=".5" strokeWidth="1.6" strokeLinejoin="round" />
         <g stroke="#9B86E8" strokeOpacity=".9" strokeLinecap="round" strokeLinejoin="round" fill="none">
-          <path d="M1250 548 L1272 236 M1350 546 L1330 236" strokeWidth="5" />
-          <path d="M1258 440 L1344 440 M1262 372 L1338 372 M1258 440 L1338 372 M1344 440 L1264 372 M1266 306 L1334 306 M1266 372 L1334 306 M1334 372 L1266 306" strokeWidth="2.2" />
-          <path d="M1090 236 H1560" strokeWidth="9" /><path d="M1090 236 L1180 196 M1560 236 L1300 196 M1180 196 L1300 196" strokeWidth="3" />
-          <path d="M1180 236 V318" strokeWidth="2" />
+          <path d="M1250 548 L1268 332 M1350 546 L1334 332" strokeWidth="5" />
+          <path d="M1258 440 L1344 440 M1262 372 L1338 372 M1258 440 L1338 372 M1344 440 L1264 372 M1262 350 L1338 350 M1262 372 L1338 350 M1338 372 L1262 350" strokeWidth="2.2" />
+          <path d="M1090 332 H1560" strokeWidth="9" /><path d="M1090 332 L1180 294 M1560 332 L1300 294 M1180 294 L1300 294" strokeWidth="3" />
+          <path d="M1180 332 V376" strokeWidth="2" />
         </g>
-        <rect x="1262" y="206" width="48" height="32" rx="4" fill={NIGHT} stroke="#9B86E8" strokeOpacity=".8" /><circle cx="1286" cy="192" r="5" fill="#FF6A1F" />
+        <rect x="1262" y="302" width="48" height="32" rx="4" fill={NIGHT} stroke="#9B86E8" strokeOpacity=".8" /><circle cx="1286" cy="288" r="5" fill="#FF6A1F" />
         <Box x={1146} y={376} w={66} h={48} d={16} fill="#FF6A1F" light="#ff9b66" />
         <g transform="translate(1496 372)" stroke={INK} strokeOpacity=".82" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
           <rect x="-34" y="-8" width="68" height="12" rx="4" fill={INK} /><rect x="-34" y="132" width="68" height="12" rx="4" fill={INK} />
