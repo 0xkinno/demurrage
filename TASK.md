@@ -19,7 +19,7 @@
 - [x] /judge walk
 - [x] JLP Write caps flow (deposit_liquidity)
 - [x] README, EVIDENCE, PROOF, PROGRESS, MILESTONES, SDK_SURFACE, RISK
-- [ ] Video recorded and uploaded (human)
+- [x] Pitch video recorded and uploaded: https://youtu.be/DkAuIeZT3wU
 - [x] SUBMISSION_SOLANA.md, THREAD.md
 - [x] Red team pass on the deployed URL
 

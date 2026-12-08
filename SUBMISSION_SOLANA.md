@@ -12,7 +12,7 @@
 
 **Repository:** https://github.com/0xkinno/demurrage
 
-**Video:** placeholder, link added after upload.
+**Pitch video:** https://youtu.be/DkAuIeZT3wU (2:50, voiced walkthrough).
 
 ## What it is
 

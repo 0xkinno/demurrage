@@ -26,7 +26,7 @@
 | --- | --- |
 | Live app | https://demurrage-tau.vercel.app |
 | For judges | https://demurrage-tau.vercel.app/judge (sixty seconds, six steps) |
-| Video | placeholder, the link goes here once it is uploaded |
+| Pitch video | [2:50 walkthrough with voice-over](https://youtu.be/DkAuIeZT3wU) |
 | Program on devnet | [`Ava95K86GA1W7MgLYApB78TrsGQSXbhEd1XKs39hu5VC`](https://explorer.solana.com/address/Ava95K86GA1W7MgLYApB78TrsGQSXbhEd1XKs39hu5VC?cluster=devnet) |
 | Mainnet receipt | [`8QuFjuz...AX5j`](https://explorer.solana.com/address/8QuFjuzJcHouMpDFPdoTTzZaoZ1cUcznCXLrt8yEAX5j), a pm-AMM market on the SOL borrow rate, settled by key with the same math, details in [`docs/MAINNET_RECEIPT.md`](docs/MAINNET_RECEIPT.md) |
 | Track | Main track, and Best use of the pm-AMM by PREDICT |
