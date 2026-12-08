@@ -221,6 +221,8 @@ scripts              Fork tests, devnet recorder, rehearsal, settle crank, facts
 docs                 Facts, proof, evidence
 ```
 
+Infrastructure: every chain read in the app, on mainnet and devnet, goes through Helius RPC behind our own server proxy, so the key never reaches the browser.
+
 Two modes, one program: `JupiterCustody` reads Jupiter's account directly, `IndexMirror` reads a recorder's copy of it. Devnet uses the mirror and every devnet screen says so: "Rehearsal on devnet: index copied from mainnet."
 
 ## Run it
