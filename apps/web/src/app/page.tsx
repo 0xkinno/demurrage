@@ -92,14 +92,14 @@ export default function Home() {
       <section className="relative -mt-[76px] text-paper">
         <div className="relative flex flex-col bg-[#0B0720] sm:block sm:h-[min(100svh,940px)] sm:min-h-[760px]">
           <div className="relative z-10 order-1 mx-auto w-[min(1200px,calc(100%-24px))] pt-[116px] sm:pt-[128px]">
-            <motion.div initial="hidden" animate="show" variants={fadeUp} transition={{ duration: 0.6 }} className="inline-flex h-8 items-center gap-2 rounded-full border border-paper/20 bg-paper/10 px-3.5 text-[12.5px] font-medium backdrop-blur"><span className="dot dot-ember" />Jupiter perps · PREDICT pm-AMM · Solana</motion.div>
+            <motion.div initial="hidden" animate="show" variants={fadeUp} transition={{ duration: 0.6 }} className="flex flex-wrap items-center gap-x-4 gap-y-3"><div className="inline-flex h-8 items-center gap-2 rounded-full border border-paper/20 bg-paper/10 px-3.5 text-[12.5px] font-medium backdrop-blur"><span className="dot dot-ember" />Jupiter perps · PREDICT pm-AMM · Solana</div><div className="flex flex-wrap items-center gap-2.5"><Link href="/app" className="btn btn-ember btn-sm">Check my bill</Link><TryFree className="btn btn-sm !border-paper/30 !bg-paper/10 !text-paper hover:!bg-paper/20" /><Link href="/judge" className="btn btn-sm !border-paper/30 !bg-paper/10 !text-paper hover:!bg-paper/20">Watch a window settle</Link></div></motion.div>
             <div className="mt-5 grid items-end gap-6 lg:grid-cols-[1.35fr_1fr]">
               <motion.h1 initial="hidden" animate="show" variants={fadeUp} transition={{ duration: 0.8, delay: 0.08 }} className="display text-[clamp(44px,6.4vw,88px)] text-white">
                 Put a ceiling on your <span className="relative inline-block text-[#FFB27A]">borrow bill.</span>
               </motion.h1>
               <motion.div initial="hidden" animate="show" variants={fadeUp} transition={{ duration: 0.8, delay: 0.18 }}>
                 <p className="max-w-[46ch] text-[16.5px] leading-relaxed text-paper/80">Every hour you hold a perp on Jupiter you pay a borrow fee nobody can predict, and it comes out of your collateral. Demurrage caps it. The market that pays you settles itself from the exact Jupiter number that charged you.</p>
-                <div className="mt-6 flex flex-wrap gap-3"><Link href="/app" className="btn btn-ember">Check my bill</Link><TryFree className="btn !border-paper/30 !text-paper hover:!bg-paper/10" /><Link href="/judge" className="btn !border-paper/30 !text-paper hover:!bg-paper/10">Watch a window settle</Link></div>
+                
               </motion.div>
             </div>
           </div>
