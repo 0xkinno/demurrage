@@ -6,6 +6,10 @@
 
 **Tracks:** Perps and Prediction Markets. PREDICT pm-AMM bounty.
 
+**Live demo:** https://demurrage-tau.vercel.app
+
+**Repository:** https://github.com/0xkinno/demurrage
+
 ## What it is
 
 Group markets on the PREDICT pm-AMM whose legs are bands of the realized Jupiter borrow rate. An Anchor program owns the pm-AMM authority as a PDA, reads Jupiter's custody account and resolves the group by CPI. Anyone can trigger settlement. Settlement basis against Jupiter's bill is 0 bps.
@@ -14,7 +18,7 @@ Group markets on the PREDICT pm-AMM whose legs are bands of the realized Jupiter
 
 - 6 live Jupiter positions: our fee within 9 millionths of a dollar of Jupiter's.
 - Mainnet fork with real pm-AMM, Metaplex and Jupiter custody bytes: open window, add legs, trade, settle, cascade, claim. All four bands verified.
-- Devnet rehearsal with the index copied from mainnet. Labelled on every screen.
+- Devnet rehearsal with the index copied from mainnet, labelled on every screen. Program `Ava95K86GA1W7MgLYApB78TrsGQSXbhEd1XKs39hu5VC`. Window 2: bought, settled by an outsider key, claimed. Settle signature `519CM9asrCrBvdocYP11sXHzWQWAtYbWop5n2MUjgnj7ywJKZbhAB1waB3SU3ydi1HwvRT78ohA79Zz4Fruze9kC`, claim signature `3JDH5NCteG8QHcwYWiexvxBzta3dzmtjHgX95pdtQRJcUGvn7jE5BzQLt6zgpk2MUVZivrEcX54W8FcjR1x5Lx8e` (devnet).
 
 ## Honest scope
 
