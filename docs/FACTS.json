@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-08T06:08:22.388Z",
+  "generatedAt": "2026-12-08T06:37:19.491Z",
   "generator": "scripts/facts.ts",
   "build": {
     "firstCommit": "2026-12-08T05:35:29+00:00",
-    "commits": 4,
+    "commits": 8,
     "authors": [
       "0xkinno"
     ]
@@ -283,12 +283,12 @@
   },
   "indexRecorder": {
     "custody": "SOL",
-    "readings": 81,
-    "updatesObserved": 61,
+    "readings": 118,
+    "updatesObserved": 85,
     "gapSeconds": {
       "min": 2,
       "median": 27,
-      "max": 69
+      "max": 78
     }
   },
   "devnet": {
